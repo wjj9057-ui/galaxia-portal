@@ -890,3 +890,52 @@ body.hud-hidden #year-nav { display: none !important; }
   #detail-back { top: auto; bottom: 12px; right: 4vw; }
   .detail-head h1 { font-size: 21px; }
 }
+
+/* 品牌介绍入口：桌面置于工具前，手机常驻品牌名右侧。 */
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-right: 8px;
+  color: var(--accent-warm);
+  border-color: rgba(212, 169, 90, 0.55);
+  text-decoration: none;
+  font-family: var(--serif);
+  letter-spacing: 0.04em;
+}
+.about-link:hover {
+  color: var(--hud-fg);
+  background: rgba(212, 169, 90, 0.12);
+  border-color: var(--accent-warm);
+}
+.about-link:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 4px;
+}
+@media (max-width: 860px) {
+  .hud-left {
+    min-height: 41px;
+    padding-right: 108px;
+    align-items: center;
+  }
+  .hud-left .logo-en {
+    font-size: clamp(11px, 3.7vw, 16px);
+    letter-spacing: 0.25em;
+    margin-right: -0.25em;
+  }
+  .hud-left .logo-cn {
+    font-size: clamp(9px, 2.6vw, 12px);
+    margin-top: 6px;
+  }
+  .about-link {
+    position: absolute;
+    top: 14px;
+    right: 12px;
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 11px;
+    line-height: 1.5;
+    gap: 4px;
+  }
+}
