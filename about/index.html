@@ -76,39 +76,106 @@ document.documentElement.classList.add('sky-pending');
 setTimeout(()=>document.documentElement.classList.remove('sky-pending'),1800);
 </script>
 <style>
-    /* 仅在进入宇宙时显示，介绍页保持原来的阅读位置。 */
-    #universe{position:fixed;inset:0;z-index:110;isolation:isolate;width:100%;height:100%;max-width:none;max-height:none;
-      background:#0c0c10;color:#f3e9d2;padding:0;border:0;margin:0;overflow:auto;overscroll-behavior:contain;
-      font-family:"Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif}
-    #universe[open],#universe:target:not(.enhanced){display:grid;place-items:center}
-    #universe::backdrop{background:#0c0c10}
-    html.universe-open{overflow:hidden}
-    #universe #gate-sky{width:100%;height:100%;position:absolute;inset:0;z-index:-1;pointer-events:none}
-    #universe .gate-copy{text-align:center;padding:calc(32px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
-    #universe .mark{display:block;margin:0 auto clamp(20px,3.2vh,38px);width:52px;height:48px;color:#e4c38e}
-    #universe .en{font:400 clamp(10px,1.45vw,13px)/1.6 Didot,"Bodoni 72","Times New Roman",serif;
-      color:#d7b984;letter-spacing:.36em;padding-left:.36em;margin:0}
-    #universe h1{font-size:clamp(32px,min(9.4vw,7.5vh),58px);line-height:1.5;letter-spacing:.13em;padding-left:.13em;
-      font-weight:400;margin:clamp(9px,1.6vh,17px) 0 0}
-    #universe .status{font:400 clamp(14px,2vw,16px)/2 "PingFang SC","Microsoft YaHei",sans-serif;
-      color:#ded3c2;margin:16px 0 0;letter-spacing:.12em;padding-left:.12em}
-    #universe .track{width:min(62vw,296px);height:1px;position:relative;margin:clamp(22px,4.2vh,42px) auto 0;
-      background:linear-gradient(90deg,transparent,#a6895c70 12% 88%,transparent)}
-    #universe .light{position:absolute;top:0;left:0;width:100%;height:1px;transform:translateX(6%);
-      animation:gate-drift 9s ease-in-out infinite alternate}
-    #universe .light::before{content:"";position:absolute;inset:0 26%;background:linear-gradient(90deg,transparent,#eed4a1,transparent)}
-    #universe .light::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:17px;background:#ffe6b7;
-      transform:translate(-50%,-50%);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
-    @keyframes gate-drift{0%{transform:translateX(-24%)}100%{transform:translateX(24%)}}
-    #universe a{line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 10px;
-      margin-top:clamp(32px,7vh,72px);letter-spacing:.12em;color:#e6ca9a;font-size:15px;text-decoration:none}
-    #universe a svg{transition:transform .3s ease}
-    #universe a:focus-visible{outline:1px solid #e6ca9a;outline-offset:4px}
-    #universe a:hover{color:#fff3dc}
-    #universe a:hover svg{transform:translateX(-4px)}
-    @media(max-height:510px){#universe .gate-copy{padding-block:18px}#universe .mark{width:35px;height:32px;margin-bottom:12px}
-      #universe h1{margin-top:7px}#universe .track{margin-top:15px}#universe .status{margin-top:10px}#universe a{margin-top:16px}}
-    @media(prefers-reduced-motion:reduce){#universe .light{animation:none;transform:none}#universe a svg{transition:none}}
+/* 沿用宇宙首页加载层的标志、字距与金色进度条。仅作用于此对话框。 */
+#universe {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #0c0c10;
+  color: #f3e9d2;
+  --hud-dim: #9c8d70;
+  --serif: "Songti SC", "STSong", "SimSun", serif;
+  font: 15px/normal "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#universe[open], #universe:target:not(.enhanced) {
+  display: grid;
+  place-items: center;
+  grid-template-rows: minmax(62px,1fr) auto minmax(62px,1fr);
+}
+#universe::backdrop { background: #0c0c10; }
+html.universe-open { overflow: hidden; }
+#universe .loading-inner { grid-row: 2; text-align: center; }
+#universe .loading-logo {
+  display: inline-block;
+  color: #f7edd8;
+  text-shadow: 0 0 30px rgba(212, 169, 90, 0.35);
+  margin-bottom: 22px;
+}
+#universe .logo-en {
+  display: block;
+  font-family: "Didot", "Bodoni MT", "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.38em;
+  margin-right: -0.38em; /* 抵消行尾字距,使块宽=文字实宽,中文行才能真正对齐 */
+  white-space: nowrap;
+}
+#universe .logo-cn {
+  display: block;
+  margin-top: 7px;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--hud-dim);
+  text-align: justify;
+  text-align-last: justify; /* 两端对齐撑满,与英文行同宽 */
+  text-justify: inter-character;
+}
+#universe .loading-logo .logo-en { font-size: 26px; }
+#universe .loading-logo .logo-cn { font-size: 16px; }
+#universe .loading-bar {
+  width: 220px;
+  height: 2px;
+  margin: 0 auto 12px;
+  background: rgba(212, 169, 90, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+#universe #loading-progress {
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, #a8854a, #e8c98a);
+  border-radius: 2px;
+}
+#universe #loading-text { font-size: 12px; color: var(--hud-dim); letter-spacing: 0.2em; }
+/* 复用原来“正在点亮星系”这一帧。只在进入时推进一次。 */
+@media (prefers-reduced-motion: no-preference) {
+  #universe[open] #loading-progress { animation: universe-intro .9s ease both; }
+}
+@keyframes universe-intro {
+  from { width: 10%; }
+  45% { width: 20%; }
+  to { width: 45%; }
+}
+#back-to-about {
+  grid-row: 3;
+  align-self: end;
+  margin-bottom: max(16px, env(safe-area-inset-bottom));
+  padding: 14px 20px;
+  color: #9c8d70;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: .12em;
+  text-decoration: none;
+}
+#back-to-about:hover, #back-to-about:focus-visible { color: #f7edd8; }
+#back-to-about:focus-visible { outline: 1px solid #d4a95a; }
+@media (max-width: 510px) {
+  #universe .loading-logo .logo-en { font-size: min(26px, 5.1vw); }
+  #universe .loading-logo .logo-cn { font-size: clamp(12px, 3.4vw, 16px); }
+  #universe .loading-bar { width: min(220px, 60vw); }
+  #universe #loading-text { font-size: min(12px, 3.45vw); }
+}
 </style>
 </head>
 <body>
@@ -503,102 +570,17 @@ if (location.hash || scrollY > 0) {
 }
 </script>
 
-<dialog id="universe" aria-labelledby="universe-name" aria-describedby="universe-status">
-  <canvas id="gate-sky" aria-hidden="true"></canvas>
-  <div class="gate-copy">
-    <svg class="mark" aria-hidden="true" viewBox="0 0 52 48" fill="currentColor">
-      <path d="M26 0C27.6 20 28.5 22.2 47 24C28.5 25.8 27.6 28 26 48C24.4 28 23.5 25.8 5 24C23.5 22.2 24.4 20 26 0Z"/>
-      <circle cx="7" cy="15" r="1"/><circle cx="43" cy="34" r=".85"/><circle cx="37" cy="7" r="1.2"/>
-    </svg>
-    <p class="en" lang="en">NARRATIVE WORLD</p>
-    <h1 id="universe-name">叙世者宇宙</h1>
-    <div class="track" aria-hidden="true"><span class="light"></span></div>
-    <p class="status" id="universe-status">正在搭建中，暂未开放</p>
-    <a href="#" id="back-to-about">
-      <svg aria-hidden="true" width="25" height="12" viewBox="0 0 25 12" fill="none" stroke="currentColor">
-        <path d="M24 6H1.5L7 1M1.5 6L7 11"/>
-      </svg>
-      <span>返回介绍页</span>
-    </a>
-  </div>
+<dialog id="universe" aria-labelledby="universe-name" aria-describedby="loading-text">
+    <div class="loading-inner">
+      <div class="loading-logo" id="universe-name"><span class="logo-en" lang="en">NARRATIVE WORLD</span><span class="logo-cn">叙世者 · 从一次对话,到一个世界</span></div>
+      <div class="loading-bar" aria-hidden="true"><div id="loading-progress"></div></div>
+      <div id="loading-text">叙世者宇宙正在搭建中，暂未开放</div>
+    </div>
+    <a href="#" id="back-to-about">← 返回介绍页</a>
 </dialog>
 <script>
 (() => {
-    // 轻量静态星尘，仅在视口变化时重绘，不启动三维场景。
-    function createSky() {
-      const canvas = document.getElementById('gate-sky');
-      const ctx = canvas.getContext('2d', {alpha:false});
-      if (!ctx) return () => {};
-      let previous = '';
-      function draw() {
-        const w = canvas.clientWidth, h = canvas.clientHeight;
-        if (!w || !h) return;
-        const scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4200000 / (w*h)));
-        const key = [w,h,scale].join('/');
-        if (key === previous) return;
-        previous = key;
-        canvas.width = Math.round(w*scale);
-        canvas.height = Math.round(h*scale);
-        ctx.setTransform(scale,0,0,scale,0,0);
-        ctx.fillStyle = '#0c0c10';
-        ctx.fillRect(0,0,w,h);
-        let seed = 25773;
-        const rand = () => ((seed = (1664525*seed+1013904223)>>>0) / 4294967296);
-        const noise = () => (rand()+rand()+rand()+rand()-2)*1.73;
-        const portrait = w<h;
-        const unit = Math.min(w,h);
-        const dots = Math.min(38000,Math.round(w*h/22 + 8000));
-        const colours = ['#fae3ba','#d6ac77','#db9d82','#b8a7cc','#a1b5a9'];
-        for (const colour of colours) {
-          ctx.fillStyle = colour;
-          for (let i = 0; i < dots/36; ++i) {
-            const r = rand()**5*1.25+.32;
-            ctx.globalAlpha = .15 + .62*rand();
-            ctx.fillRect(rand()*w,rand()*h,r,r);
-          }
-        }
-        // 两段斜向星带，在文字附近留出暗部。
-        function arm(side,colour,count,spread,offset) {
-          ctx.fillStyle = colour;
-          for (let i=0; i<count; ++i) {
-            const t = rand()*1.38-.19;
-            const plume = Math.sin(t*4.5+.45)*.5+.5;
-            const drift = noise()*spread*(.45+plume) + offset;
-            const ripple = Math.sin(t*18+.85)*.007 + Math.sin(t*9)*.009;
-            const u = portrait ? t : .09+.47*t*t + drift + ripple;
-            const v = portrait ? .11+.25*(t-1)*(t-1) + drift*.64 + ripple : t;
-            const x = (side ? 1-u : u)*w, y = (side ? 1-v : v)*h;
-            if (x<0 || y<0 || x>w || y>h) continue;
-            const distance = Math.hypot((x-w*.5)/(portrait ? w*.45 : w*.28),(y-h*.5)/(portrait ? h*.34 : h*.43));
-            ctx.globalAlpha = (.08+rand()*.38)*Math.max(.07,Math.min(1,(distance-.68)*2.4));
-            const r = .25+rand()*.77;
-            ctx.fillRect(x,y,r,r);
-          }
-        }
-        for (const side of [0,1]) {
-          arm(side,side?'#b7a9c6':'#deb985',dots*.76,.074,0);
-          arm(side,side?'#d8a080':'#a7b4a2',dots*.45,.035,.035);
-          arm(side,'#e3c694',dots*.24,.011,.012);
-        }
-        // 少数清晰的星芒。
-        ctx.globalAlpha=1;
-        [[.22,.23,4],[.81,.129,6],[.85,.79,4.5],[.24,.895,5],[.067,.48,2.5],[.937,.36,2.5]].forEach(([u,v,r])=>{
-          const x=u*w, y=v*h, s=r*Math.min(1.5,unit/390);
-          ctx.fillStyle='#f7dfaf';
-          ctx.beginPath();
-          ctx.moveTo(x,y-s*1.6);
-          for (let k=1; k<8; k++) {
-            const a=k*Math.PI/4, d=k%2?s*.19:s;
-            ctx.lineTo(x+Math.sin(a)*d,y-Math.cos(a)*d*1.6);
-          }
-          ctx.fill();
-        });
-      }
-      return draw;
-    }
-
     const gate = document.getElementById('universe');
-    let renderSky, timer;
     function syncGate() {
       if (location.hash === '#universe') {
         if (!gate.hasAttribute('open')) {
@@ -606,8 +588,6 @@ if (location.hash || scrollY > 0) {
           else gate.setAttribute('open', '');
           document.documentElement.classList.add('universe-open');
         }
-        if (!renderSky) renderSky = createSky();
-        renderSky();
       } else if (gate.hasAttribute('open')) {
         document.documentElement.classList.remove('universe-open');
         if (gate.close) gate.close();
@@ -636,11 +616,6 @@ if (location.hash || scrollY > 0) {
     gate.addEventListener('cancel', goBack);
     window.addEventListener('popstate', syncGate);
     window.addEventListener('hashchange', syncGate);
-    window.addEventListener('resize', () => {
-      if (!gate.hasAttribute('open')) return;
-      clearTimeout(timer);
-      timer = setTimeout(syncGate, 140);
-    });
     syncGate();
 })();
 </script>
