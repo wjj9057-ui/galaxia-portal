@@ -24,10 +24,14 @@ body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15p
 em{font-style:normal;color:var(--gold);font-weight:500}a{color:var(--gold);text-decoration:none}
 .r{transition:opacity .7s,transform .7s}
 .reveal .reveal-item:not(.v){opacity:0;transform:translateY(16px)}
-/* The opening text can paint before the rest of the HTML arrives. */
+/* Reveal the copy with the finished sky. No-JS clients see the copy immediately. */
+.sky-pending nav,.sky-pending .hero>.r{visibility:hidden;opacity:0;animation:none;transition:none}
+.cosmic-canvas:not([data-ready]){visibility:hidden}
+@media(prefers-reduced-motion:no-preference){nav{transition:opacity .38s}}
+
 @keyframes cover-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
- .hero>.r{animation:cover-in .7s both}
+ .hero>.r{animation:cover-in .58s both}
  .hero>.d1{animation-delay:.1s}
  .hero>.d2{animation-delay:.2s}
 }
@@ -66,10 +70,50 @@ a:focus-visible,.jph:focus-visible{outline:2px solid var(--gold-light);outline-o
 @media(max-width:700px){nav{padding:10px 12px;gap:15px}.nb{font-size:11px;letter-spacing:2px}.nl a{font-size:10px}.nl{gap:15px}.hero{min-height:calc(100svh - 51px);padding:85px 20px 110px}.hb{font-size:8px;letter-spacing:2.5px;padding:9px 15px;margin-bottom:32px}.hero h1{font-size:clamp(34px,9vw,52px);letter-spacing:.01em;line-height:1.65;margin-bottom:22px}.hs{font-size:12.5px;line-height:2.2;max-width:340px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.r,.card,.svc,.cc,.pr,.bc{transition:none}.r{opacity:1;transform:none}}
 </style>
+<script>
+document.documentElement.classList.add('sky-pending');
+// A failed or incomplete script must never leave the page inaccessible.
+setTimeout(()=>document.documentElement.classList.remove('sky-pending'),1800);
+</script>
+<style>
+    /* 仅在进入宇宙时显示，介绍页保持原来的阅读位置。 */
+    #universe{position:fixed;inset:0;z-index:110;isolation:isolate;width:100%;height:100%;max-width:none;max-height:none;
+      background:#0c0c10;color:#f3e9d2;padding:0;border:0;margin:0;overflow:auto;overscroll-behavior:contain;
+      font-family:"Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif}
+    #universe[open],#universe:target:not(.enhanced){display:grid;place-items:center}
+    #universe::backdrop{background:#0c0c10}
+    html.universe-open{overflow:hidden}
+    #universe #gate-sky{width:100%;height:100%;position:absolute;inset:0;z-index:-1;pointer-events:none}
+    #universe .gate-copy{text-align:center;padding:calc(32px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+    #universe .mark{display:block;margin:0 auto clamp(20px,3.2vh,38px);width:52px;height:48px;color:#e4c38e}
+    #universe .en{font:400 clamp(10px,1.45vw,13px)/1.6 Didot,"Bodoni 72","Times New Roman",serif;
+      color:#d7b984;letter-spacing:.36em;padding-left:.36em;margin:0}
+    #universe h1{font-size:clamp(32px,min(9.4vw,7.5vh),58px);line-height:1.5;letter-spacing:.13em;padding-left:.13em;
+      font-weight:400;margin:clamp(9px,1.6vh,17px) 0 0}
+    #universe .status{font:400 clamp(14px,2vw,16px)/2 "PingFang SC","Microsoft YaHei",sans-serif;
+      color:#ded3c2;margin:16px 0 0;letter-spacing:.12em;padding-left:.12em}
+    #universe .track{width:min(62vw,296px);height:1px;position:relative;margin:clamp(22px,4.2vh,42px) auto 0;
+      background:linear-gradient(90deg,transparent,#a6895c70 12% 88%,transparent)}
+    #universe .light{position:absolute;top:0;left:0;width:100%;height:1px;transform:translateX(6%);
+      animation:gate-drift 9s ease-in-out infinite alternate}
+    #universe .light::before{content:"";position:absolute;inset:0 26%;background:linear-gradient(90deg,transparent,#eed4a1,transparent)}
+    #universe .light::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:17px;background:#ffe6b7;
+      transform:translate(-50%,-50%);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
+    @keyframes gate-drift{0%{transform:translateX(-24%)}100%{transform:translateX(24%)}}
+    #universe a{line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 10px;
+      margin-top:clamp(32px,7vh,72px);letter-spacing:.12em;color:#e6ca9a;font-size:15px;text-decoration:none}
+    #universe a svg{transition:transform .3s ease}
+    #universe a:focus-visible{outline:1px solid #e6ca9a;outline-offset:4px}
+    #universe a:hover{color:#fff3dc}
+    #universe a:hover svg{transform:translateX(-4px)}
+    @media(max-height:510px){#universe .gate-copy{padding-block:18px}#universe .mark{width:35px;height:32px;margin-bottom:12px}
+      #universe h1{margin-top:7px}#universe .track{margin-top:15px}#universe .status{margin-top:10px}#universe a{margin-top:16px}}
+    @media(prefers-reduced-motion:reduce){#universe .light{animation:none;transform:none}#universe a svg{transition:none}}
+</style>
 </head>
 <body>
 
-<nav><a class="nb" href="https://xushizhe.cn/" aria-label="返回叙世者宇宙首页">← 返回叙世者宇宙</a><div class="nl">
+<nav><a class="nb" href="#universe" aria-haspopup="dialog" aria-label="返回叙世者宇宙">← 返回叙世者宇宙</a><div class="nl">
 <a href="#brand">关于我们</a><a href="#diff">设计方法</a><a href="#svc">服务内容</a><a href="#journey">备婚流程</a><a href="#cases">叙世者宇宙</a><a href="#price">费用</a><a href="#beyond">更多可能</a>
 </div></nav>
 
@@ -79,13 +123,18 @@ a:focus-visible,.jph:focus-visible{outline:2px solid var(--gold-light);outline-o
 <script>
 /* Original generative celestial artwork. Static render; no continuous animation. */
 (()=>{
- const canvas=document.querySelector('.cosmic-canvas');if(!canvas)return;
- const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
- let resizeTimer;
+ const showCopy=()=>document.documentElement.classList.remove('sky-pending');
+ const canvas=document.querySelector('.cosmic-canvas');if(!canvas){showCopy();return}
+ const ctx=canvas.getContext('2d',{alpha:false});if(!ctx){showCopy();return}
+ let resizeTimer,lastSize='';
  function paint(){
   const t0=performance.now(),box=canvas.getBoundingClientRect(),w=Math.round(box.width),h=Math.round(box.height);
   if(!w||!h)return;
-  const dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const dpr=Math.min(devicePixelRatio||1,1.5);
+  const size=w+'/'+h+'/'+dpr;
+  if(size===lastSize)return;
+  lastSize=size;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
   let state=85423;const random=()=>{state=(1664525*state+1013904223)>>>0;return state/4294967296};
   const normal=()=>Math.sqrt(-2*Math.log(Math.max(.00001,random())))*Math.cos(2*Math.PI*random());
   const mobile=w<700,unit=Math.min(w,h),palette=[[225,173,101],[209,126,90],[176,123,124],[142,141,185],[117,160,157],[221,204,164]];
@@ -121,16 +170,26 @@ a:focus-visible,.jph:focus-visible{outline:2px solid var(--gold-light);outline-o
    glow(x,y,r*2.7,color,.11);
    const g=ctx.createRadialGradient(x-r*.35,y-r*.38,r*.05,x,y,r);g.addColorStop(0,`rgba(${color.join(',')},.32)`);g.addColorStop(.5,`rgba(${color.join(',')},.19)`);g.addColorStop(1,`rgba(${color.join(',')},.015)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
    const amount=mobile?8000:18000;
+   // Preserve subpixel geometry and the seed. Reuse parsed colors for each lighting value.
+   const shades=new Map();
    for(let i=0;i<amount;i++){
     const angle=random()*Math.PI*2,rr=Math.sqrt(random())*r,px=x+Math.cos(angle)*rr,py=y+Math.sin(angle)*rr;
     const lighting=.24+.65*Math.max(0,1-Math.hypot((px-x)/r+.28,(py-y)/r+.3)/1.6);
-    const col=color.map(v=>Math.min(255,Math.round(v*(lighting+.2)+seedLight)));
-    ctx.fillStyle=`rgba(${col.join(',')},${.18+random()*.5})`;const size=.3+random()*.5;ctx.fillRect(px,py,size,size);
+    const ramp=lighting+.2;
+    const red=Math.min(255,Math.round(color[0]*ramp+seedLight));
+    const green=Math.min(255,Math.round(color[1]*ramp+seedLight));
+    const blue=Math.min(255,Math.round(color[2]*ramp+seedLight));
+    const rgb=(red<<16)|(green<<8)|blue;
+    let shade=shades.get(rgb);
+    if(!shade){shade=`rgb(${red},${green},${blue})`;shades.set(rgb,shade)}
+    ctx.fillStyle=shade;ctx.globalAlpha=Math.round(255*(.18+random()*.5))/255;const size=.3+random()*.5;ctx.fillRect(px,py,size,size);
    }
+   ctx.fillStyle=`rgb(${color.join(',')})`;
    for(let i=0;i<amount*.45;i++){
     const angle=random()*Math.PI*2,rr=r*(.9+Math.abs(normal())*.46),px=x+Math.cos(angle)*rr,py=y+Math.sin(angle)*rr;
-    ctx.fillStyle=`rgba(${color.join(',')},${.025+random()*.08})`;ctx.fillRect(px,py,.55,.55);
+    ctx.globalAlpha=Math.round(255*(.025+random()*.08))/255;ctx.fillRect(px,py,.55,.55);
    }
+   ctx.globalAlpha=1;
   }
   planet(w*(mobile?-.13:.025),h*.79,unit*(mobile?.39:.22),[176,164,202],8);
   planet(w*(mobile?.91:.875),h*(mobile?.2:.27),unit*(mobile?.1:.075),[245,196,122],14);
@@ -146,8 +205,14 @@ a:focus-visible,.jph:focus-visible{outline:2px solid var(--gold-light);outline-o
   for(let i=0;i<(mobile?18000:42000);i++){ctx.fillStyle=random()>.5?'rgba(249,239,219,.022)':'rgba(0,0,0,.045)';ctx.fillRect(random()*w,random()*h,.6+random(),.6+random())}
   canvas.dataset.ready='true';canvas.dataset.renderMs=String(Math.round(performance.now()-t0));
  }
- requestAnimationFrame(()=>requestAnimationFrame(paint));
- addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(paint,180)},{passive:true});
+ // Draw once, before any of the cover animations can advance.
+ try{paint()}finally{requestAnimationFrame(showCopy)}
+ function onResize(){
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(paint,180);
+ }
+ addEventListener('resize',onResize,{passive:true});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(onResize).observe(canvas);
 })();
 
 </script>
@@ -365,9 +430,9 @@ footer{padding:30px 20px;color:var(--text-muted);background:rgba(12,15,18,.9);bo
 <section class="sec" id="journey"><div class="si"><div class="r"><div class="sn">04 · 备婚全流程</div><div class="st">每个阶段的工作，<br>都<em>清清楚楚</em></div><div class="sd2">从需求沟通到项目收尾，按阶段推进设计、预算与执行。点击各阶段，查看阶段目标、团队工作、新人参与及阶段交付。</div></div><div class="lg r"><span><i class="lt"></i>团队工作与交付</span><span><i class="lc"></i>新人参与事项</span></div><div class="jtl r"><div class="jp"><div class="jpd"></div><div class="jph" onclick="this.classList.toggle('open')"><span class="jpt">婚礼前12—6个月</span><span class="jpn">01 · 需求沟通与合作确认</span><div class="jpo">+</div></div><div class="jpb"><div class="jts"><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段目标</span><div class="jtx">明确婚礼的初步需求、预算范围、服务内容及合作方式。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">团队工作</span><div class="jtx">初步需求沟通、案例介绍、服务范围说明、档期确认、确定专属策划师与服务团队配置。</div></div></div><div class="jt"><div class="ji c">♡</div><div><span class="jl cl">新人参与</span><div class="jtx">沟通婚礼计划与预算预期，确认合作并支付意向金（10万以下¥1万 / 10万以上10%）。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段交付</span><div class="jtx">合作确认、专属服务群、备婚工作启动。</div></div></div></div></div></div><div class="jp"><div class="jpd"></div><div class="jph" onclick="this.classList.toggle('open')"><span class="jpt">确认合作后</span><span class="jpn">02 · 备婚规划与资源配置</span><div class="jpo">+</div></div><div class="jpb"><div class="jts"><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段目标</span><div class="jtx">确定婚礼基础条件，建立整体筹备计划。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">团队工作</span><div class="jtx">策划师进行场地考察与评估，推荐并协调摄影、摄像、主持、化妆人员及婚纱礼服，沟通供应商与合作费用，规划备婚时间并收集新人问卷；异地或海外筹备时协助现场对接。</div></div></div><div class="jt"><div class="ji c">♡</div><div><span class="jl cl">新人参与</span><div class="jtx">确认场地及服务人员，两个人分别完成新人问卷，确定婚纱礼服。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段交付</span><div class="jtx">备婚时间表、人员配置及场地信息、新人需求资料。</div></div></div></div></div></div><div class="jp"><div class="jpd"></div><div class="jph" onclick="this.classList.toggle('open')"><span class="jpt">婚礼前6—3个月</span><span class="jpn">03 · 概念创作与设计深化</span><div class="jpo">+</div></div><div class="jpb"><div class="jts"><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段目标</span><div class="jtx">完成从创意概念到可执行设计方案的转化。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">团队工作</span><div class="jtx">设计师研究问卷并开展深度访谈，完成场地实测、审美与预算定位、概念提案、空间深化及1:1等比例3D建模；协同建模与平面设计团队推进方案。策划师同步制定仪式流程与体验设计，并预留供应商。</div></div></div><div class="jt"><div class="ji c">♡</div><div><span class="jl cl">新人参与</span><div class="jtx">参与深度访谈，确认概念方向、深化设计、3D效果及仪式流程。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段交付</span><div class="jtx">2—3个概念方向、全案设计方案、3D多视角效果图、尺寸图（含立面与俯视）、仪式及婚礼流程方案。</div></div></div></div></div></div><div class="jp"><div class="jpd"></div><div class="jph" onclick="this.classList.toggle('open')"><span class="jpt">婚礼前3—1个月</span><span class="jpn">04 · 预算确认与制作启动</span><div class="jpo">+</div></div><div class="jpb"><div class="jts"><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段目标</span><div class="jtx">完成设计方案的成本核算，确定采购及制作计划。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">团队工作</span><div class="jtx">执行统筹对接供应商询价与协调，整理逐项报价，安排定制物料制作、请柬及桌卡、签到簿、引导牌等平面制作文件，采购下单并整合执行文件。</div></div></div><div class="jt"><div class="ji c">♡</div><div><span class="jl cl">新人参与</span><div class="jtx">确认报价及制作内容，支付至合同总金额的60%（含意向金）。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段交付</span><div class="jtx">详细报价单、采购及制作计划、相关设计与制作文件。</div></div></div></div></div></div><div class="jp"><div class="jpd"></div><div class="jph" onclick="this.classList.toggle('open')"><span class="jpt">婚礼前1个月</span><span class="jpn">05 · 打样验证与执行准备</span><div class="jpo">+</div></div><div class="jpb"><div class="jts"><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段目标</span><div class="jtx">验证设计效果，完成婚礼现场执行所需的各项准备。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">团队工作</span><div class="jtx">设计师确认花艺、布幔、材料及定制物料打样。执行统筹管理供应商进度、物料到位、桌卡纸品印刷与进场计划。策划师整合接亲、外拍、仪式、晚宴及婚后派对（AP）时间轴，确认人员分工、服务人员对接与风险预案。</div></div></div><div class="jt"><div class="ji c">♡</div><div><span class="jl cl">新人参与</span><div class="jtx">确认打样效果、宾客名单、回礼及伴手礼、个人婚礼物品和乐队、甜品等细项，支付35%中间款。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段交付</span><div class="jtx">打样确认结果、婚礼执行时间表、人员分工及现场执行文件。</div></div></div></div></div></div><div class="jp"><div class="jpd"></div><div class="jph" onclick="this.classList.toggle('open')"><span class="jpt">婚礼前一周至当天</span><span class="jpn">06 · 现场执行与品质管理</span><div class="jpo">+</div></div><div class="jpb"><div class="jts"><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段目标</span><div class="jtx">保障婚礼现场的设计呈现、执行安全与流程衔接。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">团队工作</span><div class="jtx">婚礼48小时，策划师、设计师与执行统筹协同工作。策划师负责新人及宾客相关事务、签到互动、仪式敬酒流程、服务人员协调与时间管理；设计师负责现场视觉品控、花艺与灯光确认及设计细节调整；执行统筹负责内部统筹会、搭建管理、供应商协调、施工进度、交场检查、现场安全与撤场安排。团队提前准备天气与时间变化的预案。</div></div></div><div class="jt"><div class="ji c">♡</div><div><span class="jl cl">新人参与</span><div class="jtx">参与彩排及必要的流程确认，婚礼当天支付剩余5%尾款。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段交付</span><div class="jtx">婚礼现场呈现、全流程执行及物品交接。</div></div></div></div></div></div><div class="jp"><div class="jpd"></div><div class="jph" onclick="this.classList.toggle('open')"><span class="jpt">婚礼结束后</span><span class="jpn">07 · 项目交付与售后跟进</span><div class="jpo">+</div></div><div class="jpb"><div class="jts"><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段目标</span><div class="jtx">完成项目收尾，跟进婚礼后尚未完成的事项。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">团队工作</span><div class="jtx">物品交接、影像交付跟进、客户回访与评价、遗留事项处理及项目资料归档；婚礼后保持联系。</div></div></div><div class="jt"><div class="ji c">♡</div><div><span class="jl cl">新人参与</span><div class="jtx">确认物品交接，反馈婚礼体验及仍需跟进的问题。</div></div></div><div class="jt"><div class="ji t">✦</div><div><span class="jl tl">阶段交付</span><div class="jtx">物品交接、后续事项跟进与项目资料归档。</div></div></div></div></div></div></div></div></section>
 
 <!-- 05 案例 -->
-<section class="sec" id="cases"><div class="si"><div class="r"><div class="sn">05 · 作品集</div><div class="st">叙世者宇宙 · <em>NARRATIVE WORLD</em></div></div><a class="portfolio-cover r" href="https://xushizhe.cn/" target="_blank" rel="noopener noreferrer" aria-label="探索叙世者宇宙（在新标签页打开）"><img loading="lazy" decoding="async" src="universe-1280.webp"
+<section class="sec" id="cases"><div class="si"><div class="r"><div class="sn">05 · 作品集</div><div class="st">叙世者宇宙 · <em>NARRATIVE WORLD</em></div></div><a class="portfolio-cover r" href="#universe" aria-haspopup="dialog" aria-label="探索叙世者宇宙"><img loading="lazy" decoding="async" src="universe-1280.webp"
   srcset="universe-768.webp 768w, universe-1280.webp 1280w, universe-1920.webp 1920w"
-  sizes="(max-width:700px) calc(100vw - 38px), (max-width:1064px) calc(100vw - 66px), 998px" width="1920" height="1080" alt="叙世者宇宙网站的真实银河全景截图，已隐藏操作界面"></a><div class="grid g2 r portfolio-grid"><div class="cc"><div class="cb"><h3>他们的故事与作品</h3><p>这些年，我们有幸进入过许多人的世界。</p><p style="margin-top:.65rem">我们将他们的故事与作品收藏在这里。每一颗星星都有自己的名字，也有一段属于自己的故事。</p></div></div><div class="cc"><div class="cb"><h3>认识一些有意思的人</h3><p>如果你有时间，不妨进去逛逛，随机认识一些有意思的人，看看不同的生活、不同的关系，是如何成为不同的设计的。</p></div></div></div><div class="r" style="text-align:center;margin-top:24px"><a class="portfolio-link" href="https://xushizhe.cn/" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 28px;border:1px solid var(--gold);border-radius:3px;font-size:12px;letter-spacing:2px;color:var(--gold);text-decoration:none;transition:all .3s" onmouseover="this.style.background='var(--gold)';this.style.color='white'" onmouseout="this.style.background='transparent';this.style.color='var(--gold)'">探索宇宙 →</a></div></div></section>
+  sizes="(max-width:700px) calc(100vw - 38px), (max-width:1064px) calc(100vw - 66px), 998px" width="1920" height="1080" alt="叙世者宇宙网站的真实银河全景截图，已隐藏操作界面"></a><div class="grid g2 r portfolio-grid"><div class="cc"><div class="cb"><h3>他们的故事与作品</h3><p>这些年，我们有幸进入过许多人的世界。</p><p style="margin-top:.65rem">我们将他们的故事与作品收藏在这里。每一颗星星都有自己的名字，也有一段属于自己的故事。</p></div></div><div class="cc"><div class="cb"><h3>认识一些有意思的人</h3><p>如果你有时间，不妨进去逛逛，随机认识一些有意思的人，看看不同的生活、不同的关系，是如何成为不同的设计的。</p></div></div></div><div class="r" style="text-align:center;margin-top:24px"><a class="portfolio-link" href="#universe" aria-haspopup="dialog" style="display:inline-block;padding:10px 28px;border:1px solid var(--gold);border-radius:3px;font-size:12px;letter-spacing:2px;color:var(--gold);text-decoration:none;transition:all .3s" onmouseover="this.style.background='var(--gold)';this.style.color='white'" onmouseout="this.style.background='transparent';this.style.color='var(--gold)'">探索宇宙 →</a></div></div></section>
 <section class="sec sa" id="price"><div class="si"><div class="r"><div class="sn">06 · 费用说明</div><div class="st">如何规划<em>婚礼预算</em></div><div class="sd2">婚礼的费用会受到场地规模、空间设计、材料选择、制作工艺及宾客人数等因素的影响。以下是我们过往服务中常见的预算区间，可以作为筹备初期的参考。</div></div>
 <div class="grid g3 r">
 <div class="pr"><h4>小型婚礼</h4><div class="pp">4-8万</div><p>60人以内·草坪/花园<br>全案设计+3D+全统筹</p></div>
@@ -436,5 +501,147 @@ if (location.hash || scrollY > 0) {
   addEventListener('scroll', loadArticleFonts, {passive: true, once: true});
   articleTimer = setTimeout(loadArticleFonts, 2500);
 }
+</script>
+
+<dialog id="universe" aria-labelledby="universe-name" aria-describedby="universe-status">
+  <canvas id="gate-sky" aria-hidden="true"></canvas>
+  <div class="gate-copy">
+    <svg class="mark" aria-hidden="true" viewBox="0 0 52 48" fill="currentColor">
+      <path d="M26 0C27.6 20 28.5 22.2 47 24C28.5 25.8 27.6 28 26 48C24.4 28 23.5 25.8 5 24C23.5 22.2 24.4 20 26 0Z"/>
+      <circle cx="7" cy="15" r="1"/><circle cx="43" cy="34" r=".85"/><circle cx="37" cy="7" r="1.2"/>
+    </svg>
+    <p class="en" lang="en">NARRATIVE WORLD</p>
+    <h1 id="universe-name">叙世者宇宙</h1>
+    <div class="track" aria-hidden="true"><span class="light"></span></div>
+    <p class="status" id="universe-status">正在搭建中，暂未开放</p>
+    <a href="#" id="back-to-about">
+      <svg aria-hidden="true" width="25" height="12" viewBox="0 0 25 12" fill="none" stroke="currentColor">
+        <path d="M24 6H1.5L7 1M1.5 6L7 11"/>
+      </svg>
+      <span>返回介绍页</span>
+    </a>
+  </div>
+</dialog>
+<script>
+(() => {
+    // 轻量静态星尘，仅在视口变化时重绘，不启动三维场景。
+    function createSky() {
+      const canvas = document.getElementById('gate-sky');
+      const ctx = canvas.getContext('2d', {alpha:false});
+      if (!ctx) return () => {};
+      let previous = '';
+      function draw() {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (!w || !h) return;
+        const scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4200000 / (w*h)));
+        const key = [w,h,scale].join('/');
+        if (key === previous) return;
+        previous = key;
+        canvas.width = Math.round(w*scale);
+        canvas.height = Math.round(h*scale);
+        ctx.setTransform(scale,0,0,scale,0,0);
+        ctx.fillStyle = '#0c0c10';
+        ctx.fillRect(0,0,w,h);
+        let seed = 25773;
+        const rand = () => ((seed = (1664525*seed+1013904223)>>>0) / 4294967296);
+        const noise = () => (rand()+rand()+rand()+rand()-2)*1.73;
+        const portrait = w<h;
+        const unit = Math.min(w,h);
+        const dots = Math.min(38000,Math.round(w*h/22 + 8000));
+        const colours = ['#fae3ba','#d6ac77','#db9d82','#b8a7cc','#a1b5a9'];
+        for (const colour of colours) {
+          ctx.fillStyle = colour;
+          for (let i = 0; i < dots/36; ++i) {
+            const r = rand()**5*1.25+.32;
+            ctx.globalAlpha = .15 + .62*rand();
+            ctx.fillRect(rand()*w,rand()*h,r,r);
+          }
+        }
+        // 两段斜向星带，在文字附近留出暗部。
+        function arm(side,colour,count,spread,offset) {
+          ctx.fillStyle = colour;
+          for (let i=0; i<count; ++i) {
+            const t = rand()*1.38-.19;
+            const plume = Math.sin(t*4.5+.45)*.5+.5;
+            const drift = noise()*spread*(.45+plume) + offset;
+            const ripple = Math.sin(t*18+.85)*.007 + Math.sin(t*9)*.009;
+            const u = portrait ? t : .09+.47*t*t + drift + ripple;
+            const v = portrait ? .11+.25*(t-1)*(t-1) + drift*.64 + ripple : t;
+            const x = (side ? 1-u : u)*w, y = (side ? 1-v : v)*h;
+            if (x<0 || y<0 || x>w || y>h) continue;
+            const distance = Math.hypot((x-w*.5)/(portrait ? w*.45 : w*.28),(y-h*.5)/(portrait ? h*.34 : h*.43));
+            ctx.globalAlpha = (.08+rand()*.38)*Math.max(.07,Math.min(1,(distance-.68)*2.4));
+            const r = .25+rand()*.77;
+            ctx.fillRect(x,y,r,r);
+          }
+        }
+        for (const side of [0,1]) {
+          arm(side,side?'#b7a9c6':'#deb985',dots*.76,.074,0);
+          arm(side,side?'#d8a080':'#a7b4a2',dots*.45,.035,.035);
+          arm(side,'#e3c694',dots*.24,.011,.012);
+        }
+        // 少数清晰的星芒。
+        ctx.globalAlpha=1;
+        [[.22,.23,4],[.81,.129,6],[.85,.79,4.5],[.24,.895,5],[.067,.48,2.5],[.937,.36,2.5]].forEach(([u,v,r])=>{
+          const x=u*w, y=v*h, s=r*Math.min(1.5,unit/390);
+          ctx.fillStyle='#f7dfaf';
+          ctx.beginPath();
+          ctx.moveTo(x,y-s*1.6);
+          for (let k=1; k<8; k++) {
+            const a=k*Math.PI/4, d=k%2?s*.19:s;
+            ctx.lineTo(x+Math.sin(a)*d,y-Math.cos(a)*d*1.6);
+          }
+          ctx.fill();
+        });
+      }
+      return draw;
+    }
+
+    const gate = document.getElementById('universe');
+    let renderSky, timer;
+    function syncGate() {
+      if (location.hash === '#universe') {
+        if (!gate.hasAttribute('open')) {
+          if (gate.showModal) gate.showModal();
+          else gate.setAttribute('open', '');
+          document.documentElement.classList.add('universe-open');
+        }
+        if (!renderSky) renderSky = createSky();
+        renderSky();
+      } else if (gate.hasAttribute('open')) {
+        document.documentElement.classList.remove('universe-open');
+        if (gate.close) gate.close();
+        else gate.removeAttribute('open');
+      }
+    }
+    // 浏览器返回、手机侧滑与页面内返回共用一份历史记录。
+    function goBack(event) {
+      event.preventDefault();
+      if (history.state && history.state.fromIntro) history.back();
+      else {
+        history.replaceState(null, '', location.pathname + location.search);
+        syncGate();
+      }
+    }
+    gate.classList.add('enhanced');
+    document.querySelectorAll('a[href="#universe"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        history.pushState({fromIntro:true}, '', '#universe');
+        syncGate();
+      });
+    });
+    document.getElementById('back-to-about').addEventListener('click', goBack);
+    gate.addEventListener('cancel', goBack);
+    window.addEventListener('popstate', syncGate);
+    window.addEventListener('hashchange', syncGate);
+    window.addEventListener('resize', () => {
+      if (!gate.hasAttribute('open')) return;
+      clearTimeout(timer);
+      timer = setTimeout(syncGate, 140);
+    });
+    syncGate();
+})();
 </script>
 </body></html>
