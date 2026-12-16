@@ -41,6 +41,119 @@ nav{position:sticky;top:0;z-index:100;background:rgba(247,243,238,.92);backdrop-
 .hb{font-size:10px;letter-spacing:3px;color:var(--gold);border:1px solid var(--gold-light);padding:7px 20px;margin-bottom:36px;display:inline-block}
 .hero h1{font-family:var(--serif);font-size:clamp(28px,5vw,52px);font-weight:300;line-height:1.5;margin-bottom:16px}
 .hs{font-size:14px;color:var(--stone);line-height:2.2;max-width:460px}
+@media(max-width:900px){nav{gap:12px}.nl{min-width:0;overflow-x:auto;white-space:nowrap;padding:4px 0}.nb{flex-shrink:0}}
+/* 浪漫宇宙：暖色颗粒、丝绒黑与纸感文字；内容结构不变。 */
+:root{--bg:#101316;--warm:#1a1b20;--cream:#f4eadb;--ink:#e7dfd5;--deep:#13171b;--gold:#dbb780;--gold-light:#ecd3ad;--rose:#d7a8a8;--sage:#b0bea9;--stone:#bcb3a9;--card:rgba(29,32,37,.9);--border:rgba(219,183,128,.18);--text-main:#e1d8cd;--text-muted:#bcb3a9;--panel:#1b1f24;--night:#101316;--dust-rose:rgba(154,97,93,.12);--dust-violet:rgba(103,96,137,.13);--dust-amber:rgba(185,128,76,.1)}
+html{background:var(--night);color-scheme:dark}
+body{background-color:var(--night);background-image:radial-gradient(ellipse at 0% 30%,var(--dust-violet),transparent 58%),radial-gradient(ellipse at 100% 65%,var(--dust-amber),transparent 60%);background-attachment:fixed;color:var(--ink);font-weight:300;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.3;background-image:radial-gradient(circle at 10% 20%,rgba(236,211,173,.65) 0 .7px,transparent 1px),radial-gradient(circle at 77% 46%,rgba(236,211,173,.35) 0 .6px,transparent 1px),radial-gradient(circle at 33% 88%,rgba(210,200,228,.4) 0 .7px,transparent 1px);background-size:211px 251px,367px 307px,283px 397px}
+::selection{background:rgba(219,183,128,.25);color:var(--cream)}
+nav{background:rgba(14,17,21,.88);border-color:var(--border);padding:17px 32px;box-shadow:0 10px 36px rgba(0,0,0,.08)}
+.nb{font-weight:400;letter-spacing:4px;color:var(--gold-light)}
+.nl{gap:23px}.nl a{color:var(--text-muted);font-size:11px;letter-spacing:1px}.nl a:hover,.nl a.active{color:var(--gold-light)}
+.hero{min-height:calc(100svh - 66px);padding:92px 24px 110px;overflow:hidden;isolation:isolate;background:var(--night)}
+.hero::before{inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent 8%,rgba(16,19,22,.2) 35%,rgba(16,19,22,.2) 65%,transparent 92%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(16,19,22,.1),transparent 20%,transparent 76%,var(--night))}
+.cosmic-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>.r{position:relative;z-index:2}
+.hb{font-size:10px;letter-spacing:4px;padding:9px 22px;border-color:rgba(236,211,173,.32);background:rgba(15,18,21,.35);color:var(--gold-light);margin-bottom:38px}
+.hero h1{font-size:clamp(38px,5.4vw,78px);font-weight:300;line-height:1.52;letter-spacing:.025em;color:var(--cream);margin-bottom:26px;text-shadow:0 3px 32px rgba(0,0,0,.35)}
+.hero h1 em{color:var(--gold-light);font-weight:400}
+.hs{font-size:14px;line-height:2.3;max-width:520px;color:#d5cabe;text-shadow:0 2px 20px var(--night)}
+a:focus-visible,.jph:focus-visible{outline:2px solid var(--gold-light);outline-offset:5px}
+@media(min-width:1600px){.hero h1{font-size:84px}}
+@media(max-width:900px){nav{padding:12px 20px}.nl{gap:17px}.hero h1{font-size:clamp(38px,7vw,62px)}}
+@media(max-width:700px){nav{padding:10px 12px;gap:15px}.nb{font-size:11px;letter-spacing:2px}.nl a{font-size:10px}.nl{gap:15px}.hero{min-height:calc(100svh - 51px);padding:85px 20px 110px}.hb{font-size:8px;letter-spacing:2.5px;padding:9px 15px;margin-bottom:32px}.hero h1{font-size:clamp(34px,9vw,52px);letter-spacing:.01em;line-height:1.65;margin-bottom:22px}.hs{font-size:12.5px;line-height:2.2;max-width:340px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.r,.card,.svc,.cc,.pr,.bc{transition:none}.r{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav><a class="nb" href="https://xushizhe.cn/" aria-label="返回叙世者宇宙首页">← 返回叙世者宇宙</a><div class="nl">
+<a href="#brand">关于我们</a><a href="#diff">设计方法</a><a href="#svc">服务内容</a><a href="#journey">备婚流程</a><a href="#cases">叙世者宇宙</a><a href="#price">费用</a><a href="#beyond">更多可能</a>
+</div></nav>
+
+<header class="hero"><canvas class="cosmic-canvas" aria-hidden="true"></canvas><div class="hb r">叙世者设计 · NARRATIVE WORLD</div>
+<h1 class="r d1">从一次对话<br>到一个<em>世界</em></h1>
+<p class="hs r d2">我们对人的内在世界有着长久的好奇。<br>而设计，是我们理解和表达这个世界的方式。</p></header>
+<script>
+/* Original generative celestial artwork. Static render; no continuous animation. */
+(()=>{
+ const canvas=document.querySelector('.cosmic-canvas');if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
+ let resizeTimer;
+ function paint(){
+  const t0=performance.now(),box=canvas.getBoundingClientRect(),w=Math.round(box.width),h=Math.round(box.height);
+  if(!w||!h)return;
+  const dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  let state=85423;const random=()=>{state=(1664525*state+1013904223)>>>0;return state/4294967296};
+  const normal=()=>Math.sqrt(-2*Math.log(Math.max(.00001,random())))*Math.cos(2*Math.PI*random());
+  const mobile=w<700,unit=Math.min(w,h),palette=[[225,173,101],[209,126,90],[176,123,124],[142,141,185],[117,160,157],[221,204,164]];
+  ctx.fillStyle='#101316';ctx.fillRect(0,0,w,h);
+  function glow(x,y,r,color,alpha){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${color.join(',')},${alpha})`);g.addColorStop(.4,`rgba(${color.join(',')},${alpha*.38})`);g.addColorStop(1,`rgba(${color.join(',')},0)`);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+  glow(w*.08,h*.72,unit*.62,palette[3],.12);glow(w*.98,h*.28,unit*.4,palette[1],.08);
+  // Grain-like stars, with soft variation rather than a geometric star pattern.
+  for(let i=0;i<Math.min(1900,Math.round(w*h/650));i++){
+   const x=random()*w,y=random()*h,s=random()>.97?1.3:.25+random()*.65;
+   const c=palette[Math.floor(random()*palette.length)];ctx.fillStyle=`rgba(${c.join(',')},${.12+random()*.45})`;ctx.fillRect(x,y,s,s);
+  }
+  // Irregular pigment clouds: mostly at the edges to keep the title's space quiet.
+  function cloud(x,y,rx,ry,col,count,alpha){
+   glow(x,y,Math.max(rx,ry)*1.7,col,alpha*.6);
+   ctx.fillStyle=`rgb(${col.join(',')})`;
+   for(let i=0;i<count;i++){
+    const gx=normal(),gy=normal();const warp=Math.sin(gx*2.7+gy*1.3)*.17;
+    const px=x+(gx+warp)*rx,py=y+gy*ry;
+    const center=Math.abs(px/w-.5);const quiet=center<.21&&py/h>.2&&py/h<.72?.13:1;
+    ctx.globalAlpha=(.10+random()*.22)*quiet;const size=.3+random()*.75;ctx.fillRect(px,py,size,size);
+   }
+   ctx.globalAlpha=1;
+  }
+  const n=mobile?10500:21000;
+  cloud(w*.055,h*.77,unit*.16,unit*.21,palette[3],n,.18);
+  cloud(w*.19,h*.91,unit*.15,unit*.1,palette[0],n,.14);
+  cloud(w*.3,h*.985,unit*.14,unit*.08,palette[4],n*.65,.12);
+  cloud(w*.83,h*.2,unit*.10,unit*.13,palette[0],n*.7,.13);
+  cloud(w*.93,h*.31,unit*.13,unit*.12,palette[2],n*.8,.12);
+  cloud(w*.83,h*.84,unit*.12,unit*.17,palette[1],n,.13);
+  cloud(w*.99,h*.98,unit*.15,unit*.1,palette[4],n*.6,.11);
+  function planet(x,y,r,color,seedLight){
+   glow(x,y,r*2.7,color,.11);
+   const g=ctx.createRadialGradient(x-r*.35,y-r*.38,r*.05,x,y,r);g.addColorStop(0,`rgba(${color.join(',')},.32)`);g.addColorStop(.5,`rgba(${color.join(',')},.19)`);g.addColorStop(1,`rgba(${color.join(',')},.015)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+   const amount=mobile?8000:18000;
+   for(let i=0;i<amount;i++){
+    const angle=random()*Math.PI*2,rr=Math.sqrt(random())*r,px=x+Math.cos(angle)*rr,py=y+Math.sin(angle)*rr;
+    const lighting=.24+.65*Math.max(0,1-Math.hypot((px-x)/r+.28,(py-y)/r+.3)/1.6);
+    const col=color.map(v=>Math.min(255,Math.round(v*(lighting+.2)+seedLight)));
+    ctx.fillStyle=`rgba(${col.join(',')},${.18+random()*.5})`;const size=.3+random()*.5;ctx.fillRect(px,py,size,size);
+   }
+   for(let i=0;i<amount*.45;i++){
+    const angle=random()*Math.PI*2,rr=r*(.9+Math.abs(normal())*.46),px=x+Math.cos(angle)*rr,py=y+Math.sin(angle)*rr;
+    ctx.fillStyle=`rgba(${color.join(',')},${.025+random()*.08})`;ctx.fillRect(px,py,.55,.55);
+   }
+  }
+  planet(w*(mobile?-.13:.025),h*.79,unit*(mobile?.39:.22),[176,164,202],8);
+  planet(w*(mobile?.91:.875),h*(mobile?.2:.27),unit*(mobile?.1:.075),[245,196,122],14);
+  planet(w*.15,h*.24,unit*.021,[238,217,174],18);
+  planet(w*.79,h*.85,unit*.033,[181,190,158],8);
+  planet(w*.9,h*.69,unit*.012,[219,150,125],10);
+  // Fine orbital arcs, treated as understated drawing lines.
+  ctx.strokeStyle='rgba(222,194,157,.09)';ctx.lineWidth=.6;ctx.beginPath();ctx.ellipse(w*.89,h*.26,unit*.125,unit*.057,-.48,.1,Math.PI*1.25);ctx.stroke();
+  ctx.strokeStyle='rgba(184,174,208,.08)';ctx.beginPath();ctx.ellipse(w*.035,h*.79,unit*.3,unit*.12,-.7,Math.PI*.14,Math.PI*1.5);ctx.stroke();
+  // A sparse luminous star near the periphery.
+  [[.22,.15],[.74,.14],[.95,.54],[.2,.9]].forEach(([x,y],i)=>{const color=palette[i%palette.length];glow(x*w,y*h,9,color,.19);ctx.fillStyle='rgba(242,225,195,.75)';ctx.fillRect(x*w,y*h,.8,.8)});
+  // Final photographic grain; static, with no flashing or looping motion.
+  for(let i=0;i<(mobile?18000:42000);i++){ctx.fillStyle=random()>.5?'rgba(249,239,219,.022)':'rgba(0,0,0,.045)';ctx.fillRect(random()*w,random()*h,.6+random(),.6+random())}
+  canvas.dataset.ready='true';canvas.dataset.renderMs=String(Math.round(performance.now()-t0));
+ }
+ requestAnimationFrame(()=>requestAnimationFrame(paint));
+ addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(paint,180)},{passive:true});
+})();
+
+</script>
+
+<!-- Keep the rest of the page behind the cover in the HTML stream. -->
+<style>
 .sec{padding:72px 28px}.sa{background:var(--warm)}.sd{background:var(--deep);color:var(--cream)}
 .si{max-width:900px;margin:0 auto}
 .sn{font-size:10px;letter-spacing:4px;color:var(--gold);margin-bottom:10px}
@@ -119,7 +232,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(247,243,238,.92);backdrop-
 .cs{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
 .cx{padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:3px;font-size:12px;display:flex;align-items:center;gap:6px;transition:all .3s}.cx:hover{border-color:var(--gold);transform:translateY(-1px)}.cx em{font-size:14px}
 footer{text-align:center;padding:20px;font-size:10px;color:var(--stone);letter-spacing:2px;border-top:1px solid var(--border)}
-@media(max-width:700px){.sec{padding:48px 16px}.g2,.g3{grid-template-columns:1fr}.jts{grid-template-columns:1fr}.pay{grid-template-columns:repeat(2,1fr)}.tg{gap:12px}.tc{width:80px}.ta{width:48px;height:48px;font-size:8px}.nl{gap:10px}.nl a{font-size:9px}nav{padding:8px 12px}.nb{font-size:12px}.vr{grid-template-columns:1fr;gap:4px;text-align:left}.vl{text-align:left}.vd{display:none}.bg{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.sec{padding:48px 16px}.g2,.g3{grid-template-columns:1fr}.jts{grid-template-columns:1fr}.pay{grid-template-columns:repeat(2,1fr)}.tg{gap:12px}.tc{width:80px}.ta{width:48px;height:48px;font-size:8px}.vr{grid-template-columns:1fr;gap:4px;text-align:left}.vl{text-align:left}.vd{display:none}.bg{grid-template-columns:repeat(3,1fr)}}
 
 /* V5: 文案长度与窄屏导航适配；原始视觉样式保留。 */
 .review-note{font-size:11px!important;line-height:1.9!important;color:var(--stone)!important;margin-top:16px!important;padding-top:12px;border-top:1px solid var(--border)}
@@ -134,8 +247,7 @@ footer{text-align:center;padding:20px;font-size:10px;color:var(--stone);letter-s
 .portfolio-grid .ci{font-family:var(--serif);color:var(--gold);font-size:16px;padding:24px;text-align:center;letter-spacing:2px}
 .portfolio-link:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 section[id]{scroll-margin-top:70px}
-@media(max-width:900px){nav{gap:12px}.nl{min-width:0;overflow-x:auto;white-space:nowrap;padding:4px 0}.nb{flex-shrink:0}}
-@media(max-width:700px){.method-grid{grid-template-columns:minmax(0,1fr)}.method-grid .card,.method-grid .card:nth-last-child(-n+2){grid-column:auto}.jph{flex-wrap:wrap;gap:6px 0;padding:14px 12px}.jpt{flex-basis:100%;white-space:normal;background:transparent;padding:0}.jpn{font-size:13px;min-width:0;overflow-wrap:anywhere;padding-right:8px}.jpb{padding:14px 12px}.jts{min-width:0}.jt>div:last-child{min-width:0}.jtx{overflow-wrap:anywhere}.brand-cards .card{padding:24px}.portfolio-grid .ci{height:150px}.hs{max-width:460px}.nl{gap:14px}.nl a{font-size:10px}.bg{grid-template-columns:repeat(3,minmax(0,1fr))}.bc{padding:18px 10px}}
+@media(max-width:700px){.method-grid{grid-template-columns:minmax(0,1fr)}.method-grid .card,.method-grid .card:nth-last-child(-n+2){grid-column:auto}.jph{flex-wrap:wrap;gap:6px 0;padding:14px 12px}.jpt{flex-basis:100%;white-space:normal;background:transparent;padding:0}.jpn{font-size:13px;min-width:0;overflow-wrap:anywhere;padding-right:8px}.jpb{padding:14px 12px}.jts{min-width:0}.jt>div:last-child{min-width:0}.jtx{overflow-wrap:anywhere}.brand-cards .card{padding:24px}.portfolio-grid .ci{height:150px}.bg{grid-template-columns:repeat(3,minmax(0,1fr))}.bc{padding:18px 10px}}
 
 /* 本轮定点调整：保留原有视觉，仅适配对照表、岗位头像与真实封面。 */
 .core-team{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
@@ -143,28 +255,10 @@ section[id]{scroll-margin-top:70px}
 .comparison-note{font-size:11px;color:var(--stone);text-align:center;line-height:1.8;margin:-8px 0 14px}
 .comparison-head .vl,.comparison-head .vu{font-size:11px;font-weight:500}
 .portfolio-cover{display:block;position:relative;margin-top:24px;overflow:hidden;border:1px solid var(--border);border-radius:3px;cursor:pointer;background:var(--deep);transition:border-color .3s,box-shadow .3s}
-.portfolio-cover img{background:center/cover url('data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBACdASpAACQAPqlSn0smJSKhqrgJAMAVCWkAA+NI2J5Y9nBTwoVMBCyno5fIwAD+9g4/+AwaUrXpQHqos1Dx69EEiYj2swp+DgB8tvcig4rpwjFew9ftDnY7P3CzqBsC9zLgIwQMbY2FFXT3tBFXGJqidykhkdDL/4Lc4Ju6aPi7CTk2AAAA');display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.portfolio-cover img{background:center/cover url('data:image/webp;base64,UklGRgADAABXRUJQVlA4IPQCAAAQEwCdASrAAGwAPm02k0gkIyGhp1oYwIANiWltwWg04FxoxOzOAZdpET2Qi/Atkp73L070j94FQPHpgaqHgqVRPhRQVeqhS+zgrdonbQS6oK34ktzvCYsROdsYIETb2hIsRFoWY7q5+fnnlLzc61T6DsNAhHMKgIAtJfSZSEVxcQ7VYt1zt9g2tyBn3X7xHQAKo8GZYTjNDu1Jxlyo9TFnAAD++wKAJURFOe5zs0XuGVonN9GKGBv9i3roXRDQdQkPOCjpNEF530Vyg0VCft+WsZtv8/ekw22dLvuiQXLxPEl65TxO67yx3FzP5PycWErCTNptwjZ/FkZ8IboHnzVRWthViGO8pakhNaxGtavdB8Ulz4VDlnXvKnQG/1E8IAebqrQ73sA0dOGElP/gmsWh9TGZJdzpeBGGKG/SaZXg/IfsCfa4FV9NII1My7AwTU1VY9G+D/L7aMnN4AIznz8htmprVHLsPTsCk2jCM6MjrHwQqFotq9VsstGQfAnVXbmNkoN2w5mI/YPklbEMT8j966TruWqUlSUEiMBbDb0HGuA3ttWVm/aACG39kTBfbtOkduAwd3Q5WM5ZO9VZTgR3NetYS1zgACV7aP9HjtUcH17O5/iKa8P+wxcXzzRyy7UTbWyqRHb++H4CytNWNMtMlOP++dZdzLFmmwujnKmfIVJnbjesiu1+xAclXEj6DLoQ3IRYtNN4qxgTCPyxChGRBCKIgJfoJZGh98EAAY27YzHtJYWbQ7VBZBojlGK1ZrbkEiT/kVLlYSraqAklVHDi4Ow6CddeMSLdP0B0Ya9vSS26Cmex+Qk8CBgHIGqj+g+oEPHy17++AQCFrEJiKCBoVCzPUO99tvPcNejqhOMbnCtueJKj+QH1cb4HYXO83noCoLIQJ84/ztXrd6aR67zNEdild3sFXuLkbZMHMYeSD8HqzgnCYIdzCTcPqErxNGmKoXca8Ggsh1UYaDOnjeBQOuy+aczdkE+k67CyTjQbl8lsgAA=');display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .portfolio-cover:hover{border-color:var(--gold);box-shadow:0 6px 24px rgba(184,147,90,.1)}
 .portfolio-cover:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 @media(max-width:700px){.core-team{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}.core-team .ta{font-size:18px}.comparison{padding:22px 14px}.comparison .vr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;padding:14px 0}.comparison .vr>div:nth-child(2){display:none}.comparison .vl,.comparison .vu{text-align:left;font-size:11.5px;line-height:1.9;overflow-wrap:anywhere}.comparison .comparison-head .vl,.comparison .comparison-head .vu{font-size:10px;line-height:1.6}}
-/* 浪漫宇宙：暖色颗粒、丝绒黑与纸感文字；内容结构不变。 */
-:root{--bg:#101316;--warm:#1a1b20;--cream:#f4eadb;--ink:#e7dfd5;--deep:#13171b;--gold:#dbb780;--gold-light:#ecd3ad;--rose:#d7a8a8;--sage:#b0bea9;--stone:#bcb3a9;--card:rgba(29,32,37,.9);--border:rgba(219,183,128,.18);--text-main:#e1d8cd;--text-muted:#bcb3a9;--panel:#1b1f24;--night:#101316;--dust-rose:rgba(154,97,93,.12);--dust-violet:rgba(103,96,137,.13);--dust-amber:rgba(185,128,76,.1)}
-html{background:var(--night);color-scheme:dark}
-body{background-color:var(--night);background-image:radial-gradient(ellipse at 0% 30%,var(--dust-violet),transparent 58%),radial-gradient(ellipse at 100% 65%,var(--dust-amber),transparent 60%);background-attachment:fixed;color:var(--ink);font-weight:300;isolation:isolate}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.3;background-image:radial-gradient(circle at 10% 20%,rgba(236,211,173,.65) 0 .7px,transparent 1px),radial-gradient(circle at 77% 46%,rgba(236,211,173,.35) 0 .6px,transparent 1px),radial-gradient(circle at 33% 88%,rgba(210,200,228,.4) 0 .7px,transparent 1px);background-size:211px 251px,367px 307px,283px 397px}
-::selection{background:rgba(219,183,128,.25);color:var(--cream)}
-nav{background:rgba(14,17,21,.88);border-color:var(--border);padding:17px 32px;box-shadow:0 10px 36px rgba(0,0,0,.08)}
-.nb{font-weight:400;letter-spacing:4px;color:var(--gold-light)}
-.nl{gap:23px}.nl a{color:var(--text-muted);font-size:11px;letter-spacing:1px}.nl a:hover,.nl a.active{color:var(--gold-light)}
-.hero{min-height:calc(100svh - 66px);padding:92px 24px 110px;overflow:hidden;isolation:isolate;background:var(--night)}
-.hero::before{inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,transparent 8%,rgba(16,19,22,.2) 35%,rgba(16,19,22,.2) 65%,transparent 92%)}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(16,19,22,.1),transparent 20%,transparent 76%,var(--night))}
-.cosmic-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.hero>.r{position:relative;z-index:2}
-.hb{font-size:10px;letter-spacing:4px;padding:9px 22px;border-color:rgba(236,211,173,.32);background:rgba(15,18,21,.35);color:var(--gold-light);margin-bottom:38px}
-.hero h1{font-size:clamp(38px,5.4vw,78px);font-weight:300;line-height:1.52;letter-spacing:.025em;color:var(--cream);margin-bottom:26px;text-shadow:0 3px 32px rgba(0,0,0,.35)}
-.hero h1 em{color:var(--gold-light);font-weight:400}
-.hs{font-size:14px;line-height:2.3;max-width:520px;color:#d5cabe;text-shadow:0 2px 20px var(--night)}
 .sec{padding:88px 32px;background:rgba(16,19,22,.74);border-top:1px solid rgba(219,183,128,.06)}
 .sa{background:linear-gradient(120deg,rgba(31,27,31,.82),rgba(21,27,29,.86))}
 .sd{background:linear-gradient(125deg,rgba(30,27,32,.86),rgba(18,25,26,.92))}
@@ -232,23 +326,8 @@ nav{background:rgba(14,17,21,.88);border-color:var(--border);padding:17px 32px;b
 .cs{margin-top:28px;gap:12px}.cx{font-size:12px;padding:15px 18px;line-height:1.9}
 .cta>p:last-child{font-size:18px!important;letter-spacing:1px;line-height:2.2}
 footer{padding:30px 20px;color:var(--text-muted);background:rgba(12,15,18,.9);border-color:var(--border);font-size:10px;line-height:2.1}
-a:focus-visible,.jph:focus-visible{outline:2px solid var(--gold-light);outline-offset:5px}
-@media(min-width:1600px){.hero h1{font-size:84px}}
-@media(max-width:900px){nav{padding:12px 20px}.nl{gap:17px}.hero h1{font-size:clamp(38px,7vw,62px)}}
-@media(max-width:700px){nav{padding:10px 12px;gap:15px}.nb{font-size:11px;letter-spacing:2px}.nl a{font-size:10px}.nl{gap:15px}.hero{min-height:calc(100svh - 51px);padding:85px 20px 110px}.hb{font-size:8px;letter-spacing:2.5px;padding:9px 15px;margin-bottom:32px}.hero h1{font-size:clamp(34px,9vw,52px);letter-spacing:.01em;line-height:1.65;margin-bottom:22px}.hs{font-size:12.5px;line-height:2.2;max-width:340px}.sec{padding:60px 18px}.st{font-size:26px;line-height:1.7}.sd2{font-size:13px;line-height:2.1}.grid{gap:16px}.card,.svc,.brand-cards .card{padding:25px}.card p{font-size:13.5px;line-height:2.1}.card h3,.svc h3{font-size:16px}.team-intro{font-size:12px}.comparison{padding:25px 16px}.comparison h3{font-size:16px}.comparison .vr{gap:14px;padding:16px 0}.comparison .vl,.comparison .vu{font-size:11.5px;line-height:2}.comparison-head .vl,.comparison-head .vu{font-size:10px}.comparison-note{font-size:10.5px;line-height:1.9}.jtl{padding-left:38px}.jpd{left:-38px;width:13px;height:13px;top:23px}.jtl::before{left:6px}.jph{padding:15px 13px}.jpn{font-size:13px}.jpt{font-size:9px}.jpb{padding:16px 13px}.jtx{font-size:12px;line-height:1.95}.jt{padding:12px}.portfolio-grid .cb{padding:24px}.pr{padding:28px 18px}.pay{gap:9px}.ps{padding:14px 8px}.pl{font-size:10px}.bg{gap:10px}.bc{padding:23px 10px}.bc p{font-size:10.5px}.cta{padding:40px 0}.cta p{font-size:13px}.cs{gap:8px}.cx{padding:12px 10px}.review-note{font-size:10.5px!important}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.r,.card,.svc,.cc,.pr,.bc{transition:none}.r{opacity:1;transform:none}}
-
+@media(max-width:700px){.sec{padding:60px 18px}.st{font-size:26px;line-height:1.7}.sd2{font-size:13px;line-height:2.1}.grid{gap:16px}.card,.svc,.brand-cards .card{padding:25px}.card p{font-size:13.5px;line-height:2.1}.card h3,.svc h3{font-size:16px}.team-intro{font-size:12px}.comparison{padding:25px 16px}.comparison h3{font-size:16px}.comparison .vr{gap:14px;padding:16px 0}.comparison .vl,.comparison .vu{font-size:11.5px;line-height:2}.comparison-head .vl,.comparison-head .vu{font-size:10px}.comparison-note{font-size:10.5px;line-height:1.9}.jtl{padding-left:38px}.jpd{left:-38px;width:13px;height:13px;top:23px}.jtl::before{left:6px}.jph{padding:15px 13px}.jpn{font-size:13px}.jpt{font-size:9px}.jpb{padding:16px 13px}.jtx{font-size:12px;line-height:1.95}.jt{padding:12px}.portfolio-grid .cb{padding:24px}.pr{padding:28px 18px}.pay{gap:9px}.ps{padding:14px 8px}.pl{font-size:10px}.bg{gap:10px}.bc{padding:23px 10px}.bc p{font-size:10.5px}.cta{padding:40px 0}.cta p{font-size:13px}.cs{gap:8px}.cx{padding:12px 10px}.review-note{font-size:10.5px!important}}
 </style>
-</head>
-<body>
-
-<nav><a class="nb" href="https://xushizhe.cn/" aria-label="返回叙世者宇宙首页">← 返回叙世者宇宙</a><div class="nl">
-<a href="#brand">关于我们</a><a href="#diff">设计方法</a><a href="#svc">服务内容</a><a href="#journey">备婚流程</a><a href="#cases">叙世者宇宙</a><a href="#price">费用</a><a href="#beyond">更多可能</a>
-</div></nav>
-
-<header class="hero"><canvas class="cosmic-canvas" aria-hidden="true"></canvas><div class="hb r">叙世者设计 · NARRATIVE WORLD</div>
-<h1 class="r d1">从一次对话<br>到一个<em>世界</em></h1>
-<p class="hs r d2">我们对人的内在世界有着长久的好奇。<br>而设计，是我们理解和表达这个世界的方式。</p></header>
 
 <!-- 01 关于我们 -->
 <section class="sec" id="brand"><div class="si"><div class="r"><div class="sn">01 · 关于我们</div><div class="st">认识一个人，<br>有时像是发现一个新的<em>世界</em></div></div>
@@ -357,80 +436,5 @@ if (location.hash || scrollY > 0) {
   addEventListener('scroll', loadArticleFonts, {passive: true, once: true});
   articleTimer = setTimeout(loadArticleFonts, 2500);
 }
-</script>
-<script>
-/* Original generative celestial artwork. Static render; no continuous animation. */
-(()=>{
- const canvas=document.querySelector('.cosmic-canvas');if(!canvas)return;
- const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
- let resizeTimer;
- function paint(){
-  const t0=performance.now(),box=canvas.getBoundingClientRect(),w=Math.round(box.width),h=Math.round(box.height);
-  if(!w||!h)return;
-  const dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  let state=85423;const random=()=>{state=(1664525*state+1013904223)>>>0;return state/4294967296};
-  const normal=()=>Math.sqrt(-2*Math.log(Math.max(.00001,random())))*Math.cos(2*Math.PI*random());
-  const mobile=w<700,unit=Math.min(w,h),palette=[[225,173,101],[209,126,90],[176,123,124],[142,141,185],[117,160,157],[221,204,164]];
-  ctx.fillStyle='#101316';ctx.fillRect(0,0,w,h);
-  function glow(x,y,r,color,alpha){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${color.join(',')},${alpha})`);g.addColorStop(.4,`rgba(${color.join(',')},${alpha*.38})`);g.addColorStop(1,`rgba(${color.join(',')},0)`);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
-  glow(w*.08,h*.72,unit*.62,palette[3],.12);glow(w*.98,h*.28,unit*.4,palette[1],.08);
-  // Grain-like stars, with soft variation rather than a geometric star pattern.
-  for(let i=0;i<Math.min(1900,Math.round(w*h/650));i++){
-   const x=random()*w,y=random()*h,s=random()>.97?1.3:.25+random()*.65;
-   const c=palette[Math.floor(random()*palette.length)];ctx.fillStyle=`rgba(${c.join(',')},${.12+random()*.45})`;ctx.fillRect(x,y,s,s);
-  }
-  // Irregular pigment clouds: mostly at the edges to keep the title's space quiet.
-  function cloud(x,y,rx,ry,col,count,alpha){
-   glow(x,y,Math.max(rx,ry)*1.7,col,alpha*.6);
-   ctx.fillStyle=`rgb(${col.join(',')})`;
-   for(let i=0;i<count;i++){
-    const gx=normal(),gy=normal();const warp=Math.sin(gx*2.7+gy*1.3)*.17;
-    const px=x+(gx+warp)*rx,py=y+gy*ry;
-    const center=Math.abs(px/w-.5);const quiet=center<.21&&py/h>.2&&py/h<.72?.13:1;
-    ctx.globalAlpha=(.10+random()*.22)*quiet;const size=.3+random()*.75;ctx.fillRect(px,py,size,size);
-   }
-   ctx.globalAlpha=1;
-  }
-  const n=mobile?10500:21000;
-  cloud(w*.055,h*.77,unit*.16,unit*.21,palette[3],n,.18);
-  cloud(w*.19,h*.91,unit*.15,unit*.1,palette[0],n,.14);
-  cloud(w*.3,h*.985,unit*.14,unit*.08,palette[4],n*.65,.12);
-  cloud(w*.83,h*.2,unit*.10,unit*.13,palette[0],n*.7,.13);
-  cloud(w*.93,h*.31,unit*.13,unit*.12,palette[2],n*.8,.12);
-  cloud(w*.83,h*.84,unit*.12,unit*.17,palette[1],n,.13);
-  cloud(w*.99,h*.98,unit*.15,unit*.1,palette[4],n*.6,.11);
-  function planet(x,y,r,color,seedLight){
-   glow(x,y,r*2.7,color,.11);
-   const g=ctx.createRadialGradient(x-r*.35,y-r*.38,r*.05,x,y,r);g.addColorStop(0,`rgba(${color.join(',')},.32)`);g.addColorStop(.5,`rgba(${color.join(',')},.19)`);g.addColorStop(1,`rgba(${color.join(',')},.015)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
-   const amount=mobile?8000:18000;
-   for(let i=0;i<amount;i++){
-    const angle=random()*Math.PI*2,rr=Math.sqrt(random())*r,px=x+Math.cos(angle)*rr,py=y+Math.sin(angle)*rr;
-    const lighting=.24+.65*Math.max(0,1-Math.hypot((px-x)/r+.28,(py-y)/r+.3)/1.6);
-    const col=color.map(v=>Math.min(255,Math.round(v*(lighting+.2)+seedLight)));
-    ctx.fillStyle=`rgba(${col.join(',')},${.18+random()*.5})`;const size=.3+random()*.5;ctx.fillRect(px,py,size,size);
-   }
-   for(let i=0;i<amount*.45;i++){
-    const angle=random()*Math.PI*2,rr=r*(.9+Math.abs(normal())*.46),px=x+Math.cos(angle)*rr,py=y+Math.sin(angle)*rr;
-    ctx.fillStyle=`rgba(${color.join(',')},${.025+random()*.08})`;ctx.fillRect(px,py,.55,.55);
-   }
-  }
-  planet(w*(mobile?-.13:.025),h*.79,unit*(mobile?.39:.22),[176,164,202],8);
-  planet(w*(mobile?.91:.875),h*(mobile?.2:.27),unit*(mobile?.1:.075),[245,196,122],14);
-  planet(w*.15,h*.24,unit*.021,[238,217,174],18);
-  planet(w*.79,h*.85,unit*.033,[181,190,158],8);
-  planet(w*.9,h*.69,unit*.012,[219,150,125],10);
-  // Fine orbital arcs, treated as understated drawing lines.
-  ctx.strokeStyle='rgba(222,194,157,.09)';ctx.lineWidth=.6;ctx.beginPath();ctx.ellipse(w*.89,h*.26,unit*.125,unit*.057,-.48,.1,Math.PI*1.25);ctx.stroke();
-  ctx.strokeStyle='rgba(184,174,208,.08)';ctx.beginPath();ctx.ellipse(w*.035,h*.79,unit*.3,unit*.12,-.7,Math.PI*.14,Math.PI*1.5);ctx.stroke();
-  // A sparse luminous star near the periphery.
-  [[.22,.15],[.74,.14],[.95,.54],[.2,.9]].forEach(([x,y],i)=>{const color=palette[i%palette.length];glow(x*w,y*h,9,color,.19);ctx.fillStyle='rgba(242,225,195,.75)';ctx.fillRect(x*w,y*h,.8,.8)});
-  // Final photographic grain; static, with no flashing or looping motion.
-  for(let i=0;i<(mobile?18000:42000);i++){ctx.fillStyle=random()>.5?'rgba(249,239,219,.022)':'rgba(0,0,0,.045)';ctx.fillRect(random()*w,random()*h,.6+random(),.6+random())}
-  canvas.dataset.ready='true';canvas.dataset.renderMs=String(Math.round(performance.now()-t0));
- }
- requestAnimationFrame(()=>requestAnimationFrame(paint));
- addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(paint,180)},{passive:true});
-})();
-
 </script>
 </body></html>
