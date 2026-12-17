@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-MkQ5K5sJ52/1pVY+h8EMc/6xpbr683FGF2afGZDySbugdbKXVGm7LyBYl+WoB6nh'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://xushizhe-trial.flaredlemur8.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-nk2NnBvEIbAH9kqk+KKBhWfDelxpKA41NfvIo5y1J8fwAyiMBH6AhdJlgFFVzffG'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://xushizhe-trial.flaredlemur8.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>叙世者 · 新人问卷</title>
 <meta name="description" content="在婚礼以前，先来认识你。同一天相遇的两个人，也许记住了完全不同的事。这一份，想听你讲。">
 <link rel="canonical" href="https://xushizhe.cn/questionnaire/">
@@ -395,6 +395,8 @@ legend{font:600 21px/1.55 var(--serif);padding:0;width:100%;display:block;color:
  .skyAddress{animation-delay:.74s}
 }
 
+#saveLetter[hidden]{display:none!important}
+.approval #saveLetter{margin:12px 0 0;padding:10px 0;color:#694821;font-size:16px}
 .approval label.agree+.agree{margin-top:18px}
 .approval button.reset{font-size:14px;text-decoration:underline;text-underline-offset:5px;margin-left:30px}
 #app.cover .front{animation:none!important}
@@ -1020,7 +1022,7 @@ function chapter(n){
  '<h1><span class="progress">'+(n+1)+' / 6</span> '+title+'</h1>'+button('rest','暂停<span id="draftState" role="status"></span>','restOpen')+'</div>';
  const rail='<aside class="rail"><div class="wordmark">NARRATIVE WORLD</div><div class="book"><div class="overline">叙世者　·　婚礼问卷</div><h2>'+title+'</h2><div class="progressSky" aria-hidden="true">'+chapters.map((_,i)=>'<i class="'+(n===i?'here':n>i?'before':'')+'"></i>').join('')+'</div></aside>';
  const list=c.qs.map((q,i)=>buildQ(q,i)).join('');
- const foot='<div class="bottom">'+button(n?n-1:'home',n?'上一章':'回到导读','previous')+act(n<5?n+1:'submit',n<5?'下一章':'提交问卷')+'</div>';
+ const foot='<div class="bottom">'+button(n?n-1:'home',n?'上一章':'回到导读','previous')+act(n<5?n+1:'submit',n<5?'下一章':uncertain?'重新提交':'提交问卷')+'</div>';
  return rail+'<div class="sheet"><div class="navBox">'+nav+'<div class="draftWarning" id="draftWarning" role="alert"></div></div><div class="column">'+(n===0?identityNote():'')+list+(n===5?consentBlock():'')+foot+'</div></div>'
 }
 function matrixHTML(f){
@@ -1326,7 +1328,7 @@ function consentBlock(){
  '<p id="terms">你写下的内容会在本机加密，经云端暂存后转入叙世者的飞书，用于婚礼沟通与策划。同步后，云端会清除答卷密文。想补充、修改或删除答卷，随时可以联系对接的策划。</p>'+
  '<label class="agree"><input type="checkbox" id="consent" aria-describedby="terms"><span>我同意叙世者为婚礼沟通与策划使用这份答卷。</span></label>'+
  (val('faith')?'<label class="agree"><input type="checkbox" id="faithOK"><span>我单独同意叙世者了解我填写的宗教信仰，用于尊重仪式与习俗。此项可删去。</span></label><button type="button" class="reset" data-go="omitFaith">删去信仰信息</button>':'')+
- '<p id="submitNotice" role="status" tabindex="-1" aria-live="polite">'+(uncertain?'上一份答卷尚未确认收到。请保留原内容重试。如果改过内容，请先联系策划核对。':'')+'</p></div>'
+ '<p id="submitNotice" role="status" tabindex="-1" aria-live="polite">'+(uncertain?'上次没有收到回执。请重新勾选同意，用原内容点「重新提交」。如改过内容，请先联系策划核对。':'')+'</p><button type="button" id="saveLetter" class="reset" data-go="saveEnvelope" hidden>保存加密答卷</button></div>'
 }
 function notifySubmit(text,focus=false){
  const el=$('#submitNotice');
@@ -1350,6 +1352,7 @@ const failures={
 };
 async function submit(){
  if(sending||screen!=='5')return;
+ clearCopy();
  try{if(keepHere&&!current()){notifySubmit(otherWindow,true);return}}catch{saveProblem=noStorage;status()}
  const missing=identify();
  if(missing){guideBack(missing);return}
@@ -1362,7 +1365,7 @@ async function submit(){
  if(val('faith')&&!$('#faithOK')?.checked){
   notifySubmit('请确认是否保留宗教信仰，也可以点上方的「删去信仰信息」。',true);return
  }
- if(!crypto?.subtle){notifySubmit('请使用支持安全加密的浏览器打开问卷。当前内容尚未提交。',true);return}
+ if(!window.crypto?.subtle&&!(typeof crypto==='object'&&crypto.subtle)){notifySubmit('请使用支持安全加密的浏览器打开问卷。当前内容尚未提交。',true);return}
  const fields=collect();
  const serialized=JSON.stringify(fields);
  if(uncertain&&previousText!==serialized){
@@ -1401,10 +1404,11 @@ async function submit(){
   if(!complete){
    const code=result?.ok===false&&typeof result.code==='string'?result.code:'';
    uncertain=!['invalid','too_large','rate_limited'].includes(code);
-   error=Object.hasOwn(failures,code)?failures[code]:failures.unavailable
+   error=Object.prototype.hasOwnProperty.call(failures,code)?failures[code]:failures.unavailable
   }
  }catch(e){
-  error=e?.name==='AbortError'?'等待确认超时，答卷仍保留。请用原内容重试，或联系策划核对。':'未能确认提交结果，答卷仍保留。请检查网络，联网后用原内容重试。'
+  error=e?.name==='AbortError'?'等待确认超时，请保留原内容。':sealedCopy?'暂时没收到回执，请保留原内容。':'本机未能完成安全提交。请保留本页，联系对接策划。'
+  if(sealedCopy)error+='可切换网络重新提交，或保存加密答卷，私下交给对接策划核对。保存文件不代表已提交。'
  }finally{
   clearTimeout(timer)
  }
@@ -1416,6 +1420,7 @@ async function submit(){
  }else{
   lock(false);
   if(keepHere)saveDraft();
+  const save=$('#saveLetter');if(save)save.hidden=!sealedCopy;
   notifySubmit(error,true)
  }
 }
@@ -1467,6 +1472,8 @@ function starPage(){
 function show(go,ack=false){
  if(sending||((go==='receipt'||go==='star')&&!ack))return;
  cancelTurn();
+ if(go==='saveEnvelope'&&screen==='5'){saveEnvelope();return}
+ if(sealedCopy)clearCopy();
  if(go==='readGuide'&&screen==='home'){toGuide(true);return}
  const backToGuide=go==='fresh'||(go==='home'&&(/^[0-5]$/.test(screen)||screen==='toc'));
  if(go==='omitFaith'&&screen==='5'){
@@ -1523,6 +1530,7 @@ function show(go,ack=false){
  if(backToGuide)toGuide(false)
 }
 main.addEventListener('input',()=>{
+ if(sealedCopy&&!sending)clearCopy();
  if(screen==='0'&&$('#identityIssue')&&!identify())$('#identityIssue').textContent='';
  if(screen==='5'&&!sending&&$('#override')){
   $('#override').remove();
@@ -1624,6 +1632,7 @@ async function verifyForm(req){
  ensure(!a.low||!a.high||Number(a.low)<=Number(a.high));
 }
 const receiverKey='MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArCOeMcLJFQMZ0wIXxWcTgDxZEFoELkki83PGxbw741x96hfMb29CCINASoyr5xhHFZsIa8R9fugtxgtzQktgnZkGRi1LmRLULBgSQOIe5Wt5wMj3PpuP+ILFIK5KFlJJE55Rjwr+93NCGKLiwr5ZuzvgkYXFFwwAPgbkKu6cW8kXGEAworNwehJRPe3LWErxfq6JfLxI8l+YSaElz+4EvGOH296MCXupguuX/uH3qBoKRrfuovzhVDkOwQK1u8OYk5Q4eNNyCir7yAb/cpHPrxbQeUNYr42qSFtQyHtwB4Pkm6wF8hUJGoa7izXtoGpYgies2n7Ef/r/MiLSI7v8JefUvXIvYdBoBf+m3cjIoVI9MnZrvKXo+RGZ7jnTdMcnLIBNXFQKVb5+LAwIllCgXdkNolkXgOHXPbGYA5M9Y1c2Ym9VpTTz92jWqS4paSaIBVwyRqFVEQ6Pj35o6Z23ZLpHr2xgcJXT5ImaaoF5NYZvFVktozI9BgS23TkFujJbAgMBAAE=';
+let sealedCopy=null;
 async function sendSealed(payload,options) {
  const outer=JSON.parse(payload);
  const {submissionId,consent,answers:values,allowFaith}=outer;
@@ -1636,9 +1645,49 @@ async function sendSealed(payload,options) {
  }
  const digest=await hash(payload);
  const envelope=JSON.parse(await seal(outer,receiverKey));
- const result=await fetch(submitURL,{...options,body:JSON.stringify({id:submissionId,digest,envelope})});
- const data=await result.json();
- return {status:result.status,json:async()=>data.ok===true&&data.id!==submissionId?{ok:false,code:'unavailable'}:data}
+ const body=JSON.stringify({id:submissionId,digest,envelope});
+ sealedCopy={id:submissionId,body};
+ // Send the same sealed bytes on both attempts. No custom headers or cookies.
+ for(let n=0;n<2;n++){
+  const ctl=new AbortController(),stop=()=>ctl.abort();
+  if(options.signal.aborted){stop()}else options.signal.addEventListener('abort',stop);
+  const timeout=setTimeout(stop,n?15500:10000);
+  try{
+   const result=await fetch(submitURL,{...options,headers:{'Content-Type':'text/plain;charset=UTF-8','Accept':'application/json'},body,signal:ctl.signal});
+   const data=await result.json();
+   if((result.status===200||result.status===201)&&data?.ok===true&&data.id===submissionId&&Number.isSafeInteger(data.received)&&data.received>0){
+    sealedCopy=null;
+    return {status:result.status,json:async()=>data}
+   }
+   if(data?.ok===false&&['invalid','too_large','rate_limited','conflict'].includes(data.code)){
+    sealedCopy=null;
+    return {status:result.status,json:async()=>data}
+   }
+   throw Error('no_receipt')
+  }catch(e){
+   if(n||options.signal.aborted)throw e
+  }finally{
+   clearTimeout(timeout);options.signal.removeEventListener('abort',stop)
+  }
+  await new Promise(resolve=>setTimeout(resolve,650))
+ }
+}
+function clearCopy(){
+ sealedCopy=null;
+ const el=$('#saveLetter');if(el)el.hidden=true
+}
+function saveEnvelope(){
+ if(!sealedCopy||sealedCopy.id!==attemptId||!$('#consent')?.checked||(val('faith')&&!$('#faithOK')?.checked)||previousText!==JSON.stringify(collect())||stale){
+  clearCopy();notifySubmit('请先核对草稿与授权，再重新提交。',true);return
+ }
+ try{
+  const url=URL.createObjectURL(new Blob([sealedCopy.body],{type:'application/octet-stream'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='叙世者-加密答卷-'+sealedCopy.id.slice(0,8)+'.xsz';
+  link.hidden=true;document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  notifySubmit('请检查下载中有没有 .xsz 文件。保存不等于提交成功，请将文件私下交给对接策划核对。',true)
+ }catch{notifySubmit('这个浏览器无法保存文件。请保留本页，换个网络重新提交，或联系对接策划。',true)}
 }
 
 if((location.hash||'').startsWith('#star=')){
