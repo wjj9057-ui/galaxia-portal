@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-lOJKS+dyZlrKeRMHHgAtV+UwAIP79yLlBtxYjMHgW6BbqIpEJks3NfoGE2i6biWN' https://xushizhe-trial.flaredlemur8.chatgpt.site; style-src 'unsafe-inline' https://xushizhe-trial.flaredlemur8.chatgpt.site; img-src 'self' data:; connect-src https://xushizhe-trial.flaredlemur8.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>叙世者 · 新人问卷｜内部试填</title>
+<style>
+body{background:#0c0c10;color:#f3e9d2;margin:0}
+#entry:not([hidden]){position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:99;background:#0c0c10;padding:1.8rem;font:1rem/2 'Songti SC',STSong,serif}
+#entry h1{color:#f3e9d2;font:normal 1.55rem/1.6 'Songti SC',STSong,serif;letter-spacing:.13em;margin:0}
+#entry small{font:.78rem/2 Georgia,serif;letter-spacing:.24em;color:#d4a95a;margin-bottom:12px}
+#hint{color:#d3c5ad;max-width:21em;margin:1.5rem auto 0}
+#retry{border:0;background:none;color:#f3e9d2;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:6px;margin-top:18px;min-height:44px}
+</style>
+</head>
+<body>
+<section id="entry" role="status" aria-live="polite"><small>NARRATIVE WORLD</small><h1>叙世者 · 新人问卷</h1>
+<p id="hint">问卷还在内部试填中，请从收到的完整邀请链接进入。</p>
+<button id="retry" hidden>重新打开</button></section>
+<div id="app" class="cover" style="visibility:hidden"><div id="sky" aria-hidden="true"><canvas></canvas></div>
+<header hidden><button id="logo" data-go="home" aria-label="叙世者，回到封面"><b>NARRATIVE WORLD</b><span>叙世者 · 从一次对话，到一个世界</span></button></header>
+<main id="main"></main></div>
+<noscript>请用支持脚本的浏览器打开这份问卷。</noscript>
+<script>
+(() => {
+  'use strict';
+  const status=document.getElementById('entry');
+  const hint=document.getElementById('hint');
+  const retry=document.getElementById('retry');
+  const app=document.getElementById('app');
+  const invitation=/^#([a-f0-9]{36})$/.exec(location.hash);
+  if (window.top!==window.self || location.origin!=='https://xushizhe.cn' || !invitation) return;
+  hint.textContent='正在翻开问卷…';
+  const base='https://xushizhe-trial.flaredlemur8.chatgpt.site/t/'+invitation[1]+'/';
+  const style=document.createElement('link');
+  style.rel='stylesheet';
+  style.crossOrigin='anonymous';
+  style.integrity='sha384-m1jvlcpFjdCqkkItr1F7//qR9S68FB+DqzDLHaER2ifhaHBLWzwBklS0p1r0YwxG';
+  style.href=base+'form.css';
+  const script=document.createElement('script');
+  script.crossOrigin='anonymous';
+  script.integrity='sha384-dK61lF1eSzOnOfqa8y95MbH2GytVS7b9OmIWYG6aYDSvePEfOCRUaoBy3ZTv9y86';
+  script.src=base+'form.js';
+  const failed=()=>{
+    if (status.hidden) return;
+    hint.textContent='暂时没能打开问卷。请确认链接完整，或稍后重试。';
+    retry.hidden=false;
+  };
+  retry.addEventListener('click',()=>location.reload());
+  const timer=setTimeout(failed,18000);
+  let loaded=0;
+  const finish=()=>{
+    if(++loaded!==2)return;
+    clearTimeout(timer);
+    if(!document.getElementById('main').firstElementChild)return failed();
+    status.hidden=true;
+    app.style.visibility='';
+    window.dispatchEvent(new Event('resize'));
+  };
+  for(const asset of [style,script]){
+    asset.referrerPolicy='no-referrer';
+    asset.onload=finish;
+    asset.onerror=failed;
+    document.head.appendChild(asset);
+  }
+})();
+</script>
+</body></html>
