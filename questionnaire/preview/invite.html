@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-M8VkBfY22YACzknlrcg4T208YW0z9JkcAVTg9ptxE3cGX+jA3vFf8YP4ghMzWcdR' https://xushizhe-trial.flaredlemur8.chatgpt.site; style-src 'unsafe-inline' https://xushizhe-trial.flaredlemur8.chatgpt.site; img-src 'self' data:; connect-src https://xushizhe-trial.flaredlemur8.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>叙世者 · 新人问卷｜内部试填</title>
+<link rel="preconnect" href="https://xushizhe-trial.flaredlemur8.chatgpt.site" crossorigin>
+<style>
+:root{--night:#0c0c10;--gold:#d4a95a;--ivory:#f3e9d2;--warm:#dac398;--muted:#b7a991;--paper:#f8f4ec;--ink:#393127;--grey:#726555;--accent:#84572c;--line:#d8ccbb;--serif:'Songti SC','STSong','Noto Serif SC','Source Han Serif SC','SimSun',serif;--latin:Didot,'Baskerville','Times New Roman',serif;--sans:'PingFang SC','Microsoft YaHei',sans-serif}
+*{box-sizing:border-box}html,body{background:var(--night);color:var(--ivory);margin:0;font:15px/1.9 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit;accent-color:var(--accent)}button,a,label.choice{cursor:pointer;touch-action:manipulation}button{background:none;border:0;padding:0;min-height:44px;transition:color .22s,background .22s,transform .3s}button:active{transform:scale(.98)}button:hover{color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}[hidden]{display:none!important}
+h1,h2,h3,p,fieldset{margin:0;padding:0;border:0;min-width:0}h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance}p,li,label,td{overflow-wrap:anywhere}h1{font-size:clamp(30px,4.9vw,66px);letter-spacing:.1em;line-height:1.43}h2{font-size:clamp(26px,3.4vw,42px);line-height:1.5;letter-spacing:.075em}h3{font-size:22px}small,.fine{font-size:12px;letter-spacing:.04em;color:var(--muted);line-height:1.75}.num{font:14px/1.7 var(--latin);letter-spacing:.19em;color:var(--warm)}.minor{color:var(--warm);font-size:13px;letter-spacing:.07em;border-bottom:1px solid transparent}.minor:hover{color:var(--ivory)}
+#tools{display:flex;gap:24px}.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:35px;padding:12px 25px;background:var(--ivory);border:1px solid var(--ivory);color:var(--night);font-size:14px;line-height:1.75;letter-spacing:.1em;border-radius:2px}.cta:after{content:'⟶';font:21px/1 Georgia}.cta:hover{background:var(--warm);border-color:var(--warm);color:var(--ink)}
+#app{min-height:100svh;position:relative;isolation:isolate}#sky{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}#sky canvas{width:100%;height:100%;display:block}main{position:relative}
+.kicker{display:flex;align-items:center;gap:14px;font:14px/1.6 var(--serif);letter-spacing:.21em;color:var(--warm);margin-bottom:27px}
+.kicker:before{content:'✧';color:var(--gold);font-size:19px}
+#app .wordmark{font:14px/1.5 var(--latin);letter-spacing:.28em}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:720px){ #app .wordmark{font-size:11px;letter-spacing:.23em}}
+#app.cover #sky{position:absolute;inset:0 0 auto;height:100vh;height:100svh}
+.front{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(86px,12vh,140px) 8vw clamp(70px,10vh,115px) 10vw}
+.coverHead{position:absolute;inset:max(31px,env(safe-area-inset-top)) 4.8vw auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.coverHead .wordmark{color:#f4e8d1}
+.coverHead>span{font:13px/1.5 var(--sans);letter-spacing:.07em;color:#c1b399}
+.coverText{color:#f7edd8}
+.coverText .kicker{margin:0 0 clamp(18px,3.6vh,38px);font:16px/1.5 var(--serif);letter-spacing:.18em}
+.coverText h1{font:500 clamp(36px,4.4vw,70px)/1.44 var(--serif);letter-spacing:.085em}
+.openingLines{margin:clamp(20px,3.1vh,40px) 0 clamp(29px,5vh,58px);font:clamp(17px,1.38vw,22px)/2 var(--serif);letter-spacing:.055em;color:#e5d8c3}
+.frontActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 26px}
+.frontActions .cta{justify-content:center;min-width:156px;border-radius:8px;padding:13px 27px;min-height:51px;font:16px/1.55 var(--sans);letter-spacing:.11em;background:#f3e7cf;border:0}
+.frontActions .cta:after{content:none}
+.frontActions .cta:hover{background:#ffefd3}
+.frontActions .readGuide{font:15px var(--sans);color:#e5d1ac;letter-spacing:.05em}
+#guideStart{clip-path:inset(0);margin:0;min-height:100svh;outline:none;padding-top:env(safe-area-inset-top)}
+#guideStart .startWrap{padding-bottom:0}
+@media(max-width:720px){
+ .front{padding:clamp(264px,43svh,432px) 8vw max(45px,calc(env(safe-area-inset-bottom) + 26px));align-items:flex-start}
+ .coverHead{inset:calc(env(safe-area-inset-top) + 20px) 6.6vw auto;gap:6px}
+ .coverHead>span{font-size:12px;letter-spacing:0}
+ .coverText .kicker{margin-bottom:15px;font-size:14px;gap:9px}
+ .coverText h1{font-size:clamp(31px,8.7vw,43px);line-height:1.44}
+ .openingLines{font-size:clamp(16px,4.1vw,18px);margin:clamp(14px,2.4svh,26px) 0 clamp(23px,4svh,36px);line-height:1.9}
+ .frontActions .cta{font-size:15px;min-height:48px;padding:12px 22px;min-width:144px}
+ .frontActions{gap:8px 21px}
+}
+@media(max-width:720px) and (max-height:700px){
+ .front{padding-top:41svh;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+ .coverText h1{font-size:clamp(27px,4.8svh,32px)}
+ .coverText .kicker{margin-bottom:9px}
+ .openingLines{font-size:15px;line-height:1.75;margin:11px 0 18px}
+}
+@media(max-width:360px){
+ .coverHead{inset-inline:5.5vw}
+ #app .coverHead .wordmark{letter-spacing:.12em}
+ .coverHead>span{font-size:11px;text-align:right;text-wrap:balance}
+}
+@media(orientation:landscape) and (max-height:510px) and (min-width:721px){
+ .front{padding:62px 7vw 22px}
+ .coverHead{top:14px}
+ .coverText h1{font-size:29px;line-height:1.36}
+ .coverText .kicker{margin-bottom:8px;font-size:14px}
+ .openingLines{margin:12px 0 16px;font-size:15px;line-height:1.6}
+ .frontActions .cta{min-height:44px;padding:9px 18px}
+}
+#app.cover .front{animation:none!important}#entry[hidden]{display:none!important}
+
+body{background:#0c0c10;color:#f3e9d2;margin:0}
+#entry:not([hidden]){position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:99;background:#0c0c10;padding:1.8rem;font:1rem/2 'Songti SC',STSong,serif}
+#entry h1{color:#f3e9d2;font:normal 1.55rem/1.6 'Songti SC',STSong,serif;letter-spacing:.13em;margin:0}
+#entry small{font:.78rem/2 Georgia,serif;letter-spacing:.24em;color:#d4a95a;margin-bottom:12px}
+#hint{color:#d3c5ad;max-width:21em;margin:1.5rem auto 0}
+#retry{border:0;background:none;color:#f3e9d2;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:6px;margin-top:18px;min-height:44px}
+</style>
+</head>
+<body>
+<section hidden id="entry" role="status" aria-live="polite"><small>NARRATIVE WORLD</small><h1>叙世者 · 新人问卷</h1>
+<p id="hint">问卷还在内部试填中，请从收到的完整邀请链接进入。</p>
+<button id="retry" hidden>重新打开</button></section>
+<div id="app" hidden class="cover" data-check="52121cdce98354e149ae22394b3aabac239ef18e04dc3c2233adbf27066808a4"><div id="sky" aria-hidden="true"><canvas></canvas></div>
+<header hidden><button id="logo" data-go="home" aria-label="叙世者，回到封面"><b>NARRATIVE WORLD</b><span>叙世者 · 从一次对话，到一个世界</span></button></header>
+<main id="main"><section class="front" aria-labelledby="coverTitle"><div class="coverHead"><div class="wordmark">NARRATIVE WORLD</div><span>内部试填 · 请用虚构资料</span></div><div class="coverText"><div class="kicker">叙世者　婚礼问卷</div><h1 id="coverTitle">在婚礼以前，<br>先来认识你。</h1><div class="openingLines">同一天相遇的两个人，<br>也许记住了完全不同的事。<br>这一份，想听你讲。</div><div class="frontActions"><button class="cta" type="button" id="first-open">翻开问卷</button></div></div></section></main></div>
+<noscript>请用支持脚本的浏览器打开这份问卷。</noscript>
+<script>
+(async () => {
+  'use strict';
+  const status=document.getElementById('entry');
+  const hint=document.getElementById('hint');
+  const retry=document.getElementById('retry');
+  const app=document.getElementById('app');
+  const invitation=/^#([a-f0-9]{36})$/.exec(location.hash);
+  if (window.top!==window.self || location.origin!=='https://xushizhe.cn' || !invitation){ status.hidden=false;return }
+
+  if(!window.crypto?.subtle){status.hidden=false;hint.textContent='请使用支持安全连接的浏览器打开问卷。';return}
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('xsz:nav:v3:'+invitation[1]));
+  const check=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+  if(check!==app.dataset.check){status.hidden=false;return}
+  if(location.pathname==='/questionnaire/preview/invite.html'){
+    try{history.replaceState(null,'','/questionnaire/'+location.hash)}catch{}
+  }
+  status.hidden=true;
+  app.hidden=false;
+  app.style.visibility='';
+  const opening=document.getElementById('first-open');
+  let queued=false,ready=false,broken=false;
+  opening.onclick=()=>{
+   if(queued)return;
+   queued=true;
+   opening.setAttribute('aria-busy','true');
+   opening.textContent='正在翻开…';
+  };
+
+  const base='https://xushizhe-trial.flaredlemur8.chatgpt.site/t/'+invitation[1]+'/';
+  const style=document.createElement('link');
+  style.rel='stylesheet';
+  style.crossOrigin='anonymous';
+  style.integrity='sha384-m1jvlcpFjdCqkkItr1F7//qR9S68FB+DqzDLHaER2ifhaHBLWzwBklS0p1r0YwxG';
+  style.href=base+'form.css';
+  const script=document.createElement('script');
+  script.crossOrigin='anonymous';
+  script.integrity='sha384-dK61lF1eSzOnOfqa8y95MbH2GytVS7b9OmIWYG6aYDSvePEfOCRUaoBy3ZTv9y86';
+  script.src=base+'form.js';
+  const failed=()=>{
+    if(ready||broken)return;
+    broken=true;
+    app.hidden=true;
+    status.hidden=false;
+    hint.textContent='暂时没能打开问卷。请确认链接完整，或稍后重试。';
+    retry.hidden=false;
+  };
+  retry.addEventListener('click',()=>location.reload());
+  const timer=setTimeout(failed,18000);
+  let loaded=0;
+  const finish=()=>{
+    if(++loaded!==2||broken)return;
+    clearTimeout(timer);
+    if(!document.getElementById('guideStart'))return failed();
+    ready=true;
+    status.hidden=true;
+    app.style.visibility='';
+    if(queued){
+     const btn=app.querySelector('[data-go="readGuide"]');
+     if(btn)requestAnimationFrame(()=>btn.click());
+    }
+  };
+  for(const asset of [style,script]){
+    asset.referrerPolicy='no-referrer';
+    asset.onload=finish;
+    asset.onerror=failed;
+    document.head.appendChild(asset);
+  }
+  // 与正式交互共用相同的星尘位置和轨道，脚本就绪后接管画布。
+  if(!ready&&!broken&&opening.isConnected){
+   try{
+function mulberry32(seed) {
+let a = seed >>> 0;
+return function () {
+a |= 0; a = (a + 0x6D2B79F5) | 0;
+let t = Math.imul(a ^ (a >>> 15), 1 | a);
+t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+}
+function gauss2(rand) {
+let u = 0;
+while (u === 0) u = rand();
+const m = Math.sqrt(-2 * Math.log(u));
+const a = 2 * Math.PI * rand();
+return [m * Math.cos(a), m * Math.sin(a)];
+}
+const PALETTE = [
+{ name: '灰橙', rgb: [201, 141, 94] },
+{ name: '雾紫', rgb: [157, 139, 168] },
+{ name: '烟青', rgb: [126, 154, 146] },
+{ name: '米金', rgb: [217, 192, 138] },
+{ name: '砖红', rgb: [163, 74, 53] },
+{ name: '灰蓝', rgb: [122, 134, 166] },
+];
+const ACCENTS = [
+[224, 47, 40],
+[39, 174, 96],
+[37, 87, 214],
+];
+const GOLD = [217, 192, 138];
+function rgba(rgb, a) {
+return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a.toFixed(3)})`;
+}
+function rgbToHsl([r, g, b]) {
+r /= 255; g /= 255; b /= 255;
+const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+const l = (mx + mn) / 2;
+const d = mx - mn;
+let h = 0, s = 0;
+if (d > 0) {
+s = d / (1 - Math.abs(2 * l - 1));
+if (mx === r) h = 60 * (((g - b) / d) % 6);
+else if (mx === g) h = 60 * ((b - r) / d + 2);
+else h = 60 * ((r - g) / d + 4);
+}
+return [(h + 360) % 360, s, l];
+}
+function hslToRgb([h, s, l]) {
+s = Math.min(1, Math.max(0, s));
+l = Math.min(1, Math.max(0, l));
+const c = (1 - Math.abs(2 * l - 1)) * s;
+const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+const m = l - c / 2;
+let r, g, b;
+if (h < 60) [r, g, b] = [c, x, 0];
+else if (h < 120) [r, g, b] = [x, c, 0];
+else if (h < 180) [r, g, b] = [0, c, x];
+else if (h < 240) [r, g, b] = [0, x, c];
+else if (h < 300) [r, g, b] = [x, 0, c];
+else [r, g, b] = [c, 0, x];
+return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+}
+function makeCloud({ D, main, patches, ringed, coreType, seed, k = 1, maxN = 20000, layers = null }) {
+const rand = mulberry32(seed);
+const layerSet = layers ? new Set(layers) : null;
+let currentLayer = '';
+const R = D / 2;
+const half = Math.ceil(R * 1.45 + D * 0.1);
+const size = half * 2;
+const cv = document.createElement('canvas');
+cv.width = cv.height = Math.round(size * k);
+const ctx = cv.getContext('2d');
+ctx.globalCompositeOperation = 'lighter';
+const cx = half, cy = half;
+const rc = R * 0.10;
+const WARM_WHITE = [255, 243, 224];
+const N = Math.min(maxN, Math.max(2500, Math.round(0.085 * D * D)));
+const nL1 = Math.round(N * 0.14);
+const nL2 = Math.round(N * 0.40);
+const nL3 = Math.round(N * 0.33);
+const nL4 = Math.round(N * 0.15);
+const nL5 = N - nL1 - nL2 - nL3 - nL4;
+const lerpC = (a, b, t) => [
+Math.round(a[0] + (b[0] - a[0]) * t),
+Math.round(a[1] + (b[1] - a[1]) * t),
+Math.round(a[2] + (b[2] - a[2]) * t),
+];
+const [hMain, , lMain] = rgbToHsl(main);
+const bodySat = 0.7 + rand() * 0.2;
+const richMain = hslToRgb([hMain, Math.min(0.85, bodySat + 0.15), Math.min(0.72, lMain + 0.12)]);
+const haloColor = hslToRgb([hMain, 0.25, lMain * 0.5]);
+const darkCore = hslToRgb([hMain, 0.3, lMain * 0.16]);
+function dot(x, y, s, rgb, a) {
+if (layerSet && !layerSet.has(currentLayer)) return;
+ctx.fillStyle = rgba(rgb, Math.min(a, 0.4));
+ctx.fillRect((x * k) | 0, (y * k) | 0, s, s);
+}
+const grain  = () => 1.0 + rand() * 1.0;
+const grainS = () => 0.8 + rand() * 0.7;
+currentLayer = 'L1';
+const sigmaC = Math.max(1.4, rc / 2.2);
+if (coreType === 'none') {
+} else if (coreType === 'dark') {
+const nKeep = Math.round(nL1 * (0.10 + rand() * 0.05));
+for (let i = 0; i < nL1; i++) {
+const [gx, gy] = gauss2(rand);
+let x = cx + gx * sigmaC;
+let y = cy + gy * sigmaC;
+const rr = Math.hypot(x - cx, y - cy);
+const inEdge = rr > sigmaC * (0.7 + rand() * 0.8);
+if (i < nKeep) {
+dot(x, y, grain(), richMain, 0.12 + rand() * 0.12);
+continue;
+}
+if (inEdge && rand() < 0.55) continue;
+if (inEdge) {
+const [jx, jy] = gauss2(rand);
+x += jx * rc * 0.5;
+y += jy * rc * 0.5;
+}
+dot(x, y, grain(), darkCore, 0.06 + rand() * 0.09);
+}
+} else if (coreType === 'rings') {
+const sp = 1.5 + rand() * 1.5;
+for (let i = 0; i < nL1; i++) {
+const [gx, gy] = gauss2(rand);
+let x = cx + gx * sigmaC;
+let y = cy + gy * sigmaC;
+const rr = Math.hypot(x - cx, y - cy);
+const ang = Math.atan2(y - cy, x - cx) + (rand() - 0.5) * 0.1;
+const rq = Math.round(rr / sp) * sp + (rand() - 0.5) * 1.6;
+x = cx + Math.cos(ang) * rq;
+y = cy + Math.sin(ang) * rq;
+dot(x, y, grain(), lerpC(main, WARM_WHITE, 0.55 + rand() * 0.15), 0.15 + rand() * 0.13);
+}
+} else {
+for (let i = 0; i < nL1; i++) {
+const [gx, gy] = gauss2(rand);
+let x = cx + gx * sigmaC;
+let y = cy + gy * sigmaC;
+const rr = Math.hypot(x - cx, y - cy);
+if (rr > 1.55 * sigmaC) {
+const [jx, jy] = gauss2(rand);
+x += jx * rc * 0.45;
+y += jy * rc * 0.45;
+}
+dot(x, y, grain(), lerpC(main, WARM_WHITE, 0.55 + rand() * 0.15), 0.18 + rand() * 0.12);
+}
+for (let i = 0; i < 26; i++) {
+const [gx, gy] = gauss2(rand);
+dot(cx + gx * rc * 0.18, cy + gy * rc * 0.18, grain(), lerpC(main, WARM_WHITE, 0.75), 0.25);
+}
+}
+currentLayer = 'L2';
+const ringIn = R * 0.10, ringOut = R * 0.30;
+const ringMid = R * 0.20, ringSig = R * 0.07;
+for (let i = 0; i < nL2; i++) {
+const ang = rand() * Math.PI * 2;
+let rr, ok = false;
+for (let t = 0; t < 3; t++) {
+rr = ringMid + gauss2(rand)[0] * ringSig;
+if (rr >= ringIn * 0.4 && rr <= ringOut * 1.2) { ok = true; break; }
+}
+if (!ok) continue;
+const x = cx + Math.cos(ang) * rr;
+const y = cy + Math.sin(ang) * rr;
+const col = i % 7 === 0 ? hslToRgb([hMain, 0.85, Math.min(0.78, lMain + 0.18)]) : richMain;
+dot(x, y, grain(), col, 0.384 + rand() * 0.288);
+}
+currentLayer = 'L3';
+const l3In = R * 0.30, l3Out = R * 0.55;
+for (let i = 0; i < nL3; i++) {
+const ang = rand() * Math.PI * 2;
+let rr, ok3 = false;
+for (let t = 0; t < 3; t++) {
+rr = l3In + Math.abs(gauss2(rand)[0]) * (l3Out - l3In) * 0.55;
+if (rr <= l3Out * 1.08) { ok3 = true; break; }
+}
+if (!ok3) continue;
+let x = cx + Math.cos(ang) * rr;
+let y = cy + Math.sin(ang) * rr;
+if (ringed) {
+const sp = 2 + rand() * 2;
+const a2 = ang + (rand() - 0.5) * 0.1;
+const rq = Math.round(rr / sp) * sp + (rand() - 0.5) * 2.2;
+x = cx + Math.cos(a2) * rq;
+y = cy + Math.sin(a2) * rq;
+}
+const t = (rr - l3In) / (l3Out - l3In);
+const col = hslToRgb([hMain, bodySat, lMain * (1 - 0.35 * t)]);
+const a = (0.315 + rand() * 0.252) * (1 - 0.4 * t);
+dot(x, y, grain(), col, Math.max(0.07, a));
+}
+currentLayer = 'SUB';
+const hueDist = (rgb) => {
+const d = Math.abs(rgbToHsl(rgb)[0] - hMain) % 360;
+return Math.min(d, 360 - d);
+};
+const clashPool = PALETTE.filter((p) => p.rgb !== main && hueDist(p.rgb) >= 120);
+const subClouds = [];
+const nSub = 2 + Math.floor(rand() * 3);
+for (let s = 0; s < nSub; s++) {
+const ang = rand() * Math.PI * 2;
+const dist = l3In + rand() * (l3Out - l3In) * 0.7;
+const subR = R * (0.13 + rand() * 0.12);
+const count = 500 + Math.round(rand() * 700);
+let base;
+if (s === 0 && clashPool.length) base = clashPool[Math.floor(rand() * clashPool.length)].rgb;
+else base = patches[s % patches.length];
+const [h, , l] = rgbToHsl(base);
+const col = hslToRgb([h, 0.55 + rand() * 0.2, l]);
+const sx = cx + Math.cos(ang) * dist;
+const sy = cy + Math.sin(ang) * dist;
+subClouds.push({ rgb: col });
+for (let i = 0; i < count; i++) {
+const [gx, gy] = gauss2(rand);
+dot(sx + gx * (subR / 1.4), sy + gy * (subR / 1.4), grain(), col, 0.126 + rand() * 0.147);
+}
+}
+currentLayer = 'ACCENT';
+const nAccent = Math.round(N * 0.015);
+for (let i = 0; i < nAccent; i++) {
+const ang = rand() * Math.PI * 2;
+const rr = l3In + rand() * (l3Out - l3In);
+dot(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr,
+grainS(), ACCENTS[Math.floor(rand() * ACCENTS.length)], 0.1 + rand() * 0.13);
+}
+currentLayer = 'L4';
+const l4In = R * 0.55, l4Out = R * 0.8;
+const broken = [
+{ rgb: hslToRgb([hMain, bodySat * 0.7, lMain * 0.9]), w: 0.45 },
+...subClouds.map((c) => ({ rgb: c.rgb, w: 0.35 / subClouds.length })),
+{ rgb: GOLD, w: 0.2 },
+];
+for (let i = 0; i < nL4; i++) {
+const ang = rand() * Math.PI * 2;
+const rr = l4In + rand() * (l4Out - l4In) + (rand() - 0.5) * R * 0.06;
+const x = cx + Math.cos(ang) * rr;
+const y = cy + Math.sin(ang) * rr;
+let pick = rand(), col = broken[0].rgb;
+for (const b of broken) { pick -= b.w; if (pick <= 0) { col = b.rgb; break; } }
+const t = (rr - l4In) / (l4Out - l4In);
+const a = (0.165 + rand() * 0.15) * (1 - 0.5 * t);
+dot(x, y, grainS(), col, Math.max(0.05, a));
+}
+currentLayer = 'L5';
+for (let i = 0; i < nL5; i++) {
+const ang = rand() * Math.PI * 2;
+let rr, ok5 = false;
+for (let t = 0; t < 3; t++) {
+rr = R * 0.8 + Math.abs(gauss2(rand)[0]) * R * 0.3;
+if (rr <= R * 1.4) { ok5 = true; break; }
+}
+if (!ok5) continue;
+let x = cx + Math.cos(ang) * rr;
+let y = cy + Math.sin(ang) * rr;
+const [jx, jy] = gauss2(rand);
+const jitter = D * (0.015 + 0.03 * (rr / (R * 1.4)));
+x += jx * jitter;
+y += jy * jitter;
+const col = rand() < 0.15 ? GOLD : haloColor;
+const a = (0.05 + rand() * 0.08) * Math.exp(-(rr - R * 0.8) / (R * 0.4));
+dot(x, y, grainS(), col, Math.max(0.03, a));
+}
+return { canvas: cv, size };
+}
+const sky=document.querySelector('#sky canvas'),skyctx=sky.getContext('2d'),motion=matchMedia('(prefers-reduced-motion:reduce)');
+let skyFrame,cloudCache,skyTick=0;
+function buildStar(){if(!cloudCache)cloudCache=makeCloud({D:2048/1.65,main:[211,144,68],patches:[[186,111,77]],coreType:'none',seed:1761,maxN:20000}).canvas;return cloudCache}
+function drawSky(kind,depth){
+cancelAnimationFrame(skyFrame);
+const w=sky.clientWidth,h=sky.clientHeight;if(!w||!h)return;
+const m=innerWidth<=720,f=kind==='form',front=kind==='cover',read=kind==='reading';
+const scale=Math.min(devicePixelRatio||1,2,3100/Math.max(w,h));
+sky.width=Math.floor(w*scale);sky.height=Math.floor(h*scale);
+const ctx=skyctx;ctx.setTransform(scale,0,0,scale,0,0);
+const x=w*(m?(f?.796:.51):f?.50:read?.78:.749),y=m?(f?h*.47:front?Math.min(244,h*.235):Math.max(138,Math.min(h*.225,innerWidth<=365?151:239))):h*(f?.389:.481);
+let R=m?(f?Math.min(w*.154,70):Math.min(w*.251,h*.138,117)):f?Math.min(w*.31,h*.21):Math.min(w*.166,h*.325);
+const rnd=mulberry32(6917),U=2*Math.PI,g=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(U*rnd());
+const colors=['#ffebca','#ecbc7f','#c98d71','#ede4c7','#c3ada0','#bcbcc2'];
+function speck(u,v,a,r,c){ctx.globalAlpha=Math.min(a,1);ctx.fillStyle=colors[c];ctx.fillRect(u,v,r,r)}
+function glint(u,v,r,b){ctx.save();ctx.translate(u,v);ctx.globalAlpha=b;ctx.fillStyle='#ffe9bd';ctx.beginPath();ctx.moveTo(0,-r);ctx.quadraticCurveTo(.06*r,-.06*r,r*.74,0);ctx.quadraticCurveTo(.06*r,.06*r,0,r);ctx.quadraticCurveTo(-.06*r,.06*r,-r*.74,0);ctx.quadraticCurveTo(-.06*r,-.06*r,0,-r);ctx.fill();ctx.restore()}
+function fade(u,v){if(f)return m?Math.max(.13,Math.min(1,(u-w*.35)/(w*.4))):.94;return m?Math.min(1,Math.max(.1,(y+R*1.32-v)/52)):Math.max(.14,Math.min(1,(u-w*.33)/(w*.22)))}
+ctx.fillStyle='#0c0c10';ctx.fillRect(0,0,w,h);
+for(let i=0;i<w*h*.004;i++){let u=rnd()*w,v=rnd()*h,r=rnd()**4; speck(u,v,(.08+.77*r)*fade(u,v),.3+rnd()**3*1.24,Math.floor(rnd()*6))}
+for(let i=0;i<27;i++){let u=rnd()*w,v=rnd()*h;glint(u,v,1.9+rnd()*4,.69*fade(u,v))}
+let active=depth||1;let ang=-.32,cs=Math.cos(ang),sn=Math.sin(ang);
+function orb(t,a,b,j=0){let u=R*Math.cos(t)*a,v=R*Math.sin(t)*b;return [x+u*cs-v*sn+j*g(),y+v*cs+u*sn+j*g()]}
+function strand(a,b,diam,count,opacity){
+for(let i=0;i<count;i++){let t=U*rnd(),[u,v]=orb(t,a,b,R*diam*(rnd()<.86?1:4));speck(u,v,(.08+.9*rnd()**3)*opacity*fade(u,v)*(.66+Math.cos(t)**2*.34),(.25+rnd()**4*1.27)*Math.max(.7,R/185),Math.floor(rnd()*5))}
+}
+strand(3.03,1.09,.004,16500,.7);strand(2.65,.90,.027,8600,.53);
+strand(1.9,.70,.006,9200,.88);strand(1.54,.52,.003,8400,.72);
+strand(1.36,.418,.024,14600,.62);strand(1.32,.40,.002,7400,.82);
+for(let i=0;i<16500;i++){
+let t=rnd()*U,rr=(.38+Math.abs(g())*.62)*R,u=x+Math.cos(t)*rr,v=y+Math.sin(t)*rr*.88;
+speck(u,v,(.03+.46*rnd()**3)*Math.min(1,R/100)*(.5+active*.095)*fade(u,v),.3+rnd()**4*1.43,Math.floor(rnd()*5))}
+ctx.globalCompositeOperation='lighter';ctx.imageSmoothingQuality='high';const tex=buildStar();
+let d=R*(3.35+.085*active);let times=R>130?9:4;
+for(let i=0;i<times;i++){ctx.globalAlpha=(.55+active*.067);ctx.drawImage(tex,x-d/2,y-d/2,d,d)}
+for(let i=0;i<14000;i++){
+let r=Math.abs(g())*.275*R,t=rnd()*U;
+speck(x+Math.cos(t)*r,y+Math.sin(t)*r,(.05+.55*rnd()**2)*Math.min(1,R/158),.36+rnd()**2*1.41,Math.floor(rnd()*4))}
+ctx.globalCompositeOperation='source-over';
+const pts=[[.09,1.9,.70],[1.26,1.54,.52],[2.35,1.9,.70],[3.4,1.32,.40],[4.22,1.54,.52],[5.52,1.36,.418]].map(p=>orb(...p));
+pts.forEach(([u,v],i)=>{let on=i<active;glint(u,v,on?Math.min(13,R*.074):3,on?.96:.52);ctx.globalAlpha=on?1:.6;ctx.fillStyle=on?'#fff2d0':'#d1b47a';ctx.beginPath();ctx.arc(u,v,on?2.1:1.05,0,U);ctx.fill()});
+ctx.globalAlpha=1;ctx.fillStyle='#fff6de';ctx.beginPath();ctx.arc(x,y,Math.max(2,R*(.029+.004*active)),0,U);ctx.fill();
+glint(x,y,R*.167,.97);glint(...orb(4.04,2.65,.90),8,.66);
+}
+drawSky("cover",1);
+   }catch{}
+  }
+})();
+</script>
+</body></html>
