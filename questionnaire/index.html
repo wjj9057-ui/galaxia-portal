@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-nk2NnBvEIbAH9kqk+KKBhWfDelxpKA41NfvIo5y1J8fwAyiMBH6AhdJlgFFVzffG'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://xushizhe-trial.flaredlemur8.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-hk60BRHvUleVpI22Esni4hFyreN+dPfnnsnCwimT24pgolI+DxJNMh3wwD9wdNtK'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://inbox.xushizhe.cn https://xushizhe-trial.flaredlemur8.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>叙世者 · 新人问卷</title>
 <meta name="description" content="在婚礼以前，先来认识你。同一天相遇的两个人，也许记住了完全不同的事。这一份，想听你讲。">
 <link rel="canonical" href="https://xushizhe.cn/questionnaire/">
@@ -395,6 +395,9 @@ legend{font:600 21px/1.55 var(--serif);padding:0;width:100%;display:block;color:
  .skyAddress{animation-delay:.74s}
 }
 
+#savedFile{display:block;width:100%;max-width:365px;margin:24px 0 10px;color:#e2d4bb;font:15px/1.7 var(--serif)}
+#savedFile::file-selector-button{border:1px solid #b59a70;border-radius:9px;background:transparent;color:#f3e4ca;font:inherit;margin-right:12px;padding:9px 16px;cursor:pointer}
+#app.story .copy #fileNotice{max-width:26em;font:15px/1.85 var(--serif);color:#eddaaf;letter-spacing:.04em}
 #saveLetter[hidden]{display:none!important}
 .approval #saveLetter{margin:12px 0 0;padding:10px 0;color:#694821;font-size:16px}
 .approval label.agree+.agree{margin-top:18px}
@@ -1472,6 +1475,8 @@ function starPage(){
 function show(go,ack=false){
  if(sending||((go==='receipt'||go==='star')&&!ack))return;
  cancelTurn();
+ if(go==='checkLine'&&screen==='redeliver'){void checkLine();return}
+ if(go==='deliverSaved'&&screen==='redeliver'){void deliverSaved();return}
  if(go==='saveEnvelope'&&screen==='5'){saveEnvelope();return}
  if(sealedCopy)clearCopy();
  if(go==='readGuide'&&screen==='home'){toGuide(true);return}
@@ -1511,6 +1516,7 @@ function show(go,ack=false){
  else if(screen==='toc'){kind='reading';view=toc();depth=page+1}
  else if(screen==='receipt'){view=receipt()}
  else if(screen==='star'){view=starPage()}
+ else if(screen==='redeliver'){view=filePage()}
  else return;
  app.className=kind;
  if(saveProblem&&screen!=='rest'&&kind!=='form')view='<p class="saveIssue" role="status">'+esc(saveProblem)+'</p>'+view;
@@ -1647,13 +1653,28 @@ async function sendSealed(payload,options) {
  const envelope=JSON.parse(await seal(outer,receiverKey));
  const body=JSON.stringify({id:submissionId,digest,envelope});
  sealedCopy={id:submissionId,body};
+ return sendPacket(submissionId,body,options)
+}
+// Both names serve the exact same mailbox. No intermediary or new storage.
+const brandedURL='https://inbox.xushizhe.cn/wedding/submit';
+async function reachable(url){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),3900);
+ try{
+  const r=await fetch(url.replace(/submit$/,'ready'),{method:'POST',credentials:'omit',mode:'cors',cache:'no-store',redirect:'error',signal:ctl.signal});
+  return r.status===200&&(await r.json())?.mailbox==='xsz-letter-v1'
+ }catch{return false}finally{clearTimeout(timer)}
+}
+async function sendPacket(submissionId,body,options){
  // Send the same sealed bytes on both attempts. No custom headers or cookies.
+ // Only use the custom name after this browser confirms it reaches our mailbox.
+ const capable=reachable(brandedURL);
  for(let n=0;n<2;n++){
+  const target=n&&await capable?brandedURL:submitURL;
   const ctl=new AbortController(),stop=()=>ctl.abort();
   if(options.signal.aborted){stop()}else options.signal.addEventListener('abort',stop);
-  const timeout=setTimeout(stop,n?15500:10000);
+  const timeout=setTimeout(stop,n?13500:8500);
   try{
-   const result=await fetch(submitURL,{...options,headers:{'Content-Type':'text/plain;charset=UTF-8','Accept':'application/json'},body,signal:ctl.signal});
+   const result=await fetch(target,{...options,headers:{'Content-Type':'text/plain;charset=UTF-8','Accept':'application/json'},body,signal:ctl.signal});
    const data=await result.json();
    if((result.status===200||result.status===201)&&data?.ok===true&&data.id===submissionId&&Number.isSafeInteger(data.received)&&data.received>0){
     sealedCopy=null;
@@ -1689,9 +1710,69 @@ function saveEnvelope(){
   notifySubmit('请检查下载中有没有 .xsz 文件。保存不等于提交成功，请将文件私下交给对接策划核对。',true)
  }catch{notifySubmit('这个浏览器无法保存文件。请保留本页，换个网络重新提交，或联系对接策划。',true)}
 }
+// No file is read on selection. No local drafts are opened, replaced or erased.
+function filePage(){
+ const copy='<p>选取之前保存的 .xsz 文件。<br>原来的答卷会加密送达，无需重填。</p>'+
+  '<input id="savedFile" type="file" accept=".xsz" aria-label="选择加密答卷" aria-describedby="fileNotice">'+
+  '<p id="fileNotice" role="status" aria-live="polite">请确认这是你要提交的那一份。已经收到的答卷不会重复登记。</p>';
+ return scene('叙世者　·　新人问卷','送出保存的答卷',copy,act('deliverSaved','提交这份答卷')+button('checkLine','只检查连接','back'))
+}
+function parseSaved(text){
+ const packet=JSON.parse(text);
+ const {id,digest,envelope}=packet;
+ ensure(plain(packet)&&Object.keys(packet).sort().join('|')==='digest|envelope|id');
+ ensure(typeof id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id));
+ ensure(typeof digest==='string'&&/^[a-f0-9]{64}$/.test(digest));
+ ensure(plain(envelope)&&Object.keys(envelope).sort().join('|')==='box|iv|key');
+ const length=value=>{
+  ensure(typeof value==='string'&&value.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(value));
+  return atob(value).length
+ };
+ ensure(length(envelope.key)===384&&length(envelope.iv)===12);
+ const bytes=length(envelope.box);ensure(bytes>=100&&bytes<=LIMIT+16);
+ // Accept only the exact serialized bytes that the official download produces.
+ ensure(text===JSON.stringify({id,digest,envelope}));
+ return {id,body:text}
+}
+async function deliverSaved(){
+ if(sending||screen!=='redeliver')return;
+ const picker=$('#savedFile'),notice=$('#fileNotice'),button=main.querySelector('[data-go="deliverSaved"]');
+ const file=picker.files?.[0],invalid='请选择从问卷保存的完整 .xsz 文件，请不要编辑文件内容。';
+ if(!file||!file.name.toLowerCase().endsWith('.xsz')||!file.size||file.size>360000){notice.textContent=invalid;return}
+ sending=picker.disabled=button.disabled=true;
+ let packet,timer,ok=false;
+ try{
+  notice.textContent='正在核对加密文件…';
+  packet=parseSaved(await file.text());
+  const ctl=new AbortController();
+  timer=setTimeout(()=>ctl.abort(),26000);
+  notice.textContent='正在等候回执，请保留原文件。';
+  const response=await sendPacket(packet.id,packet.body,{method:'POST',mode:'cors',credentials:'omit',redirect:'error',cache:'no-store',signal:ctl.signal});
+  const result=await response.json();
+  if(result.ok===true&&result.id===packet.id){
+   arrivalTime=result.received;ok=true
+  }else{
+   notice.textContent=failures[result.code]||failures.unavailable
+  }
+ }catch{
+  notice.textContent=packet?'还未收到回执。请保留文件，换个网络再试，或私下交给对接策划核对。':invalid
+ }finally{
+  clearTimeout(timer);sending=picker.disabled=button.disabled=false
+ }
+ if(ok)show('receipt',true)
+}
+async function checkLine(){
+ if(sending||screen!=='redeliver')return;
+ const label=$('#fileNotice');
+ label.textContent='正在检查连接，不会读取文件。';
+ const ok=await Promise.all([reachable(submitURL),reachable(brandedURL)]);
+ if(!sending&&label.textContent.startsWith('正在检查连接'))label.textContent=ok.some(Boolean)?'可以连接收件服务。选好文件后，点「提交这份答卷」。':'当前网络暂时连不上收件服务。请保留文件，切换网络后再检查。'
+}
 
 if((location.hash||'').startsWith('#star=')){
  readStar(location.hash.slice(6)).then(v=>{pairedAddress=v;show('star',true)});
+}else if(location.hash==='#recover'){
+ show('redeliver');
 }else{
 show('home');
 }
