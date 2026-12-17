@@ -1,44 +1,169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-xfuNwO/GpIJaBiVRLC9qGxnR82IHYKpBchok0PgrSeo9aIwzCv0NZkfNR1oVu8ok' https://xushizhe-trial.flaredlemur8.chatgpt.site; style-src 'unsafe-inline' https://xushizhe-trial.flaredlemur8.chatgpt.site; img-src 'self' data:; connect-src 'self' https://xushizhe-trial.flaredlemur8.chatgpt.site; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#0c0c10">
 <title>叙世者 · 新人入口试览</title>
-<style>
-*{box-sizing:border-box}body{background:#0c0c10;color:#f3e9d2;margin:0;font:16px/2 'Songti SC',STSong,serif}
-#notice{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
-#notice small{font:14px Georgia,serif;letter-spacing:.22em;color:#d4a95a}
-#notice[hidden]{display:none}iframe{position:fixed;inset:0;width:100%;height:100%;margin:auto;border:0;opacity:0;background:#0c0c10;transition:opacity .25s}iframe.ready{opacity:1}
-@media(prefers-reduced-motion:reduce){iframe{transition:none}}
+<style id="navstyle">
+*{box-sizing:border-box}
+body{margin:0;background:#0c0c10;color:#f3e9d2;font:16px/1.8 "Songti SC",STSong,serif}
+[hidden]{display:none!important}
+#preview{position:fixed;inset:0;margin:auto;isolation:isolate;overflow:hidden}
+#preview a{color:#f3e9d2;text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:44px;letter-spacing:.06em;font-size:14px;white-space:nowrap;text-shadow:0 1px 8px #0c0c10}
+#preview a:hover{color:#fff}
+#preview a:focus-visible{outline:2px solid #dbb780;outline-offset:3px}
+#entrynav{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top));left:max(5vw,18px);right:max(5vw,18px);display:flex;justify-content:space-between}
+#entrynav a:last-child{color:#ecd3ad}
+#art,#art img,#art:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#art:after{content:'';background:linear-gradient(180deg,rgba(12,12,16,.69),rgba(12,12,16,.1) 42%,rgba(12,12,16,.5) 79%,#0c0c10)}
+#sharp{opacity:0;transition:opacity .65s}
+#logoTitle{position:absolute;bottom:calc(15% + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#f7edd8;text-shadow:0 2px 18px #000;white-space:nowrap}
+#logoTitle strong{font:400 clamp(16px,5.55vw,26px)/1.3 Didot,Georgia,"Times New Roman",serif;letter-spacing:.38em;margin-right:-.38em;display:block}
+#logoTitle small{font-weight:400;font-size:clamp(11px,3.48vw,16px);text-align:justify;text-align-last:justify;display:block;margin-top:6px;color:#f0e4cf}
+#aboutFirst{position:absolute;inset:0;padding:16px;overflow:auto;text-align:center;background:linear-gradient(125deg,#1b1a20,#12181b);align-content:center}
+#aboutFirst h1{font-size:clamp(24px,4vw,40px);font-weight:300;margin:0 0 14px}
+#aboutFirst p{font-size:14px;color:#c5bbb2;line-height:2.1;text-wrap:balance;margin:0}
+#aboutFirst .steps{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:28px auto}
+#aboutFirst .steps span{background:#1b1e23;border:1px solid #554a3e;font-size:12px;padding:14px 18px}
+#aboutFirst .steps small{color:#bcb3a9}
+#aboutFirst .after{margin:32px auto 5px;font-size:14px;letter-spacing:.1em}
+#aboutFirst .after:before,#aboutFirst .after:after{content:"";width:40px;display:inline-block;height:1px;background:linear-gradient(90deg,transparent,#9f855e);vertical-align:middle;margin:0 14px}
+#aboutFirst .after:after{transform:rotate(180deg)}
+#aboutFirst a{color:#ecd3ad;font-size:clamp(18px,3vw,22px)}
+#aboutFirst .tag{font-size:18px;color:#dbb780}
+#unavailable{position:absolute;inset:0;text-align:center;display:grid;place-items:center;padding:24px;color:#d3c5ad}
+#preview iframe{position:absolute;inset:0;width:100%;height:100%;border:none;opacity:0;pointer-events:none;z-index:4;transition:opacity .45s}
+#preview iframe.ready{opacity:1;pointer-events:auto}
+@media(max-width:520px){#aboutFirst .steps{align-items:center;flex-direction:column;gap:8px;margin:18px auto}#aboutFirst .steps span{min-width:185px;padding:10px}}
+@media(prefers-reduced-motion:reduce){#sharp,#preview iframe{transition:none}}
 </style>
+<link rel="preconnect" href="https://xushizhe-trial.flaredlemur8.chatgpt.site" crossorigin>
 </head>
 <body>
-<div id="notice"><small>NARRATIVE WORLD</small><p id="message">请使用完整的内部试览链接。</p></div>
+<div id="preview" data-check="52121cdce98354e149ae22394b3aabac239ef18e04dc3c2233adbf27066808a4">
+<div id="unavailable">请用完整的内部试览链接进入。</div>
+<section id="home" hidden>
+<div id="art" aria-hidden="true"></div>
+<nav id="entrynav"><a id="intro">认识叙世者 →</a><a class="write" aria-label="进入我的星球 · 新人问卷"><svg width="25" height="25" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="15" cy="15" r="8"/><path d="M7 14C-2 21 1 25 15 19S32 6 22 9"/><path d="m22.5 2 .65 2.35L25.5 5l-2.35.65L22.5 8l-.65-2.35L19.5 5l2.35-.65z" fill="currentColor" stroke="none"/></svg>进入我的星球</a></nav>
+<div id="logoTitle"><strong>NARRATIVE WORLD</strong><small>叙世者 · 从一次对话，到一个世界</small></div>
+</section>
+<section id="aboutFirst" hidden>
+<h1>期待认识你们。</h1>
+<p>不必已经想好了婚礼的样子。<br>也许你们已经有了很多期待，也许只是隐约知道自己喜欢什么。<br>我们可以先从一次对话开始。</p>
+<div class="steps"><span>① 沟通需求　<small>婚礼计划与预算</small></span><span>② 确认合作　<small>档期与服务安排</small></span><span>③ 问卷与访谈　<small>进入设计与筹备</small></span></div>
+<p class="tag">从一次对话，到一个世界。</p>
+<p class="after">确认合作后 · 新人问卷</p>
+<a class="write" aria-label="开始讲述我们的故事 · 新人问卷">开始讲述我们的故事　→</a>
+</section>
+</div>
+<template id="question"><style>
+body{background:#0c0c10;color:#f3e9d2;margin:0}
+#entry:not([hidden]){position:fixed;inset:0;display:grid;place-content:center;text-align:center;z-index:99;background:#0c0c10;padding:1.8rem;font:1rem/2 'Songti SC',STSong,serif}
+#entry h1{color:#f3e9d2;font:normal 1.55rem/1.6 'Songti SC',STSong,serif;letter-spacing:.13em;margin:0}
+#entry small{font:.78rem/2 Georgia,serif;letter-spacing:.24em;color:#d4a95a;margin-bottom:12px}
+#hint{color:#d3c5ad;max-width:21em;margin:1.5rem auto 0}
+#retry{border:0;background:none;color:#f3e9d2;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:6px;margin-top:18px;min-height:44px}
+</style>
+<section id="entry" role="status" aria-live="polite"><small>NARRATIVE WORLD</small><h1>叙世者 · 新人问卷</h1>
+<p id="hint">问卷还在内部试填中，请从收到的完整邀请链接进入。</p>
+<button id="retry" hidden>重新打开</button></section>
+<div id="app" class="cover" style="visibility:hidden"><div id="sky" aria-hidden="true"><canvas></canvas></div>
+<header hidden><button id="logo" data-go="home" aria-label="叙世者，回到封面"><b>NARRATIVE WORLD</b><span>叙世者 · 从一次对话，到一个世界</span></button></header>
+<main id="main"></main></div>
+</template>
 <script>
 (async()=>{
 'use strict';
-if(location.origin!=='https://xushizhe.cn'||self!==top)return;
-const invitation=/^#(home|about)-([a-f0-9]{36})$/.exec(location.hash);
-if(!invitation)return;
-const [,page,code]=invitation;
-const isHome=page==='home';
+if(self!==top||location.origin!=='https://xushizhe.cn')return;
+const m=/^#(home|about)-([0-9a-f]{36})$/.exec(location.hash);
+if(!m)return;
+const [,page,code]=m,home=page==='home',root=document.getElementById('preview');
+const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('xsz:nav:v3:'+code));
+if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==root.dataset.check)return;
 const target='/questionnaire/#'+code;
-const entryURL=key=>'/questionnaire/preview/#'+key+'-'+code;
-const notice=document.querySelector('#notice'),message=document.querySelector('#message');
-message.textContent=isHome?'正在点亮星系…':'正在翻到介绍页末尾…';
-const trial='https://xushizhe-trial.flaredlemur8.chatgpt.site/t/'+code+'/form.css';
-const authorized=fetch(trial,{method:'HEAD',mode:'cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'}).then(r=>r.ok).catch(()=>false);
-const frame=document.createElement('iframe');
-frame.title=isHome?'叙世者宇宙 · 首页试览':'认识叙世者 · 页尾试览';
-frame.referrerPolicy='no-referrer';
-if(location.search==='?mobile'){
- frame.style.width='min(390px, 100%)';
- frame.style.height='min(844px, 100%)';
+const aboutURL=location.pathname+location.search+'#about-'+code;
+if(location.search.includes('mobile')){root.style.width='min(390px, 100%)';root.style.height='min(844px, 100%)'}
+const flag=document.getElementById('unavailable');flag.hidden=true;
+const display=document.getElementById(home?'home':'aboutFirst');
+display.hidden=false;
+document.title=home?'进入我的星球 · 叙世者首页试览':'开始讲述我们的故事 · 叙世者介绍页试览';
+let launched=false;
+const intro=document.getElementById('intro');
+intro.href=aboutURL;
+const links=[...root.querySelectorAll('.write')];
+for(const a of links){a.href=target;a.onclick=openForm}
+window.addEventListener('popstate',()=>location.reload());
+window.addEventListener('hashchange',()=>location.reload());
+function openForm(e){
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;
+ e.preventDefault();
+ if(launched)return;
+ launched=true;
+ try{
+  const shell=document.getElementById('question').content.cloneNode(true);
+  history.pushState(null,'',target);
+  document.title='叙世者 · 新人问卷｜内部试填';
+  root.replaceWith(shell);
+  document.getElementById('navstyle').remove();
+  window.scrollTo(0,0);
+  
+(() => {
+  'use strict';
+  const status=document.getElementById('entry');
+  const hint=document.getElementById('hint');
+  const retry=document.getElementById('retry');
+  const app=document.getElementById('app');
+  const invitation=/^#([a-f0-9]{36})$/.exec(location.hash);
+  if (window.top!==window.self || location.origin!=='https://xushizhe.cn' || !invitation) return;
+  hint.textContent='正在翻开问卷…';
+  const base='https://xushizhe-trial.flaredlemur8.chatgpt.site/t/'+invitation[1]+'/';
+  const style=document.createElement('link');
+  style.rel='stylesheet';
+  style.crossOrigin='anonymous';
+  style.integrity='sha384-m1jvlcpFjdCqkkItr1F7//qR9S68FB+DqzDLHaER2ifhaHBLWzwBklS0p1r0YwxG';
+  style.href=base+'form.css';
+  const script=document.createElement('script');
+  script.crossOrigin='anonymous';
+  script.integrity='sha384-dK61lF1eSzOnOfqa8y95MbH2GytVS7b9OmIWYG6aYDSvePEfOCRUaoBy3ZTv9y86';
+  script.src=base+'form.js';
+  const failed=()=>{
+    if (status.hidden) return;
+    hint.textContent='暂时没能打开问卷。请确认链接完整，或稍后重试。';
+    retry.hidden=false;
+  };
+  retry.addEventListener('click',()=>location.reload());
+  const timer=setTimeout(failed,18000);
+  let loaded=0;
+  const finish=()=>{
+    if(++loaded!==2)return;
+    clearTimeout(timer);
+    if(!document.getElementById('main').firstElementChild)return failed();
+    status.hidden=true;
+    app.style.visibility='';
+    window.dispatchEvent(new Event('resize'));
+  };
+  for(const asset of [style,script]){
+    asset.referrerPolicy='no-referrer';
+    asset.onload=finish;
+    asset.onerror=failed;
+    document.head.appendChild(asset);
+  }
+})();
+
+ }catch{location.replace(target);location.reload()}
 }
-const planet='<svg width="25" height="25" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="15" cy="15" r="8"/><path d="M7 14C-2 21 1 25 15 19S32 6 22 9"/><path d="m22.5 2 .65 2.35L25.5 5l-2.35.65L22.5 8l-.65-2.35L19.5 5l2.35-.65z" fill="currentColor" stroke="none"/></svg>';
-const styles=`
+function bindIntro(a){
+ a.href=aboutURL;a.target='_top';
+ a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();location.href=aboutURL}
+}
+function invite(d,index){
+ const a=d.importNode(links[index],true);a.className='xsz-entry';a.href=target;a.target='_top';a.onclick=openForm;return a
+}
+const extraCSS=`
 .xsz-entry{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;letter-spacing:.055em;text-decoration:none;font:400 14px/1.5 var(--serif);color:#ecd3ad;white-space:nowrap;transition:color .25s}
 .xsz-entry:hover{color:#fff4df}
 .xsz-entry:focus-visible{outline:2px solid #dbb780;outline-offset:4px}
@@ -67,15 +192,6 @@ const styles=`
 .nl{scrollbar-width:none}
 .nl::-webkit-scrollbar{display:none}
 .cta>p:first-of-type{text-wrap:balance}
-.loading-logo .logo-en{font-size:clamp(16px,5.55vw,26px)}
-.loading-logo .logo-cn{font-size:clamp(11px,3.48vw,16px)}
-#loading.xsz-still{background:#0c0c10;isolation:isolate}
-#loading.xsz-still:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,16,.69),rgba(12,12,16,.13) 45%,rgba(12,12,16,.5) 79%,#0c0c10),url('/about/universe-1920.webp') center center/cover no-repeat;z-index:-1}
-#loading.xsz-still .loading-logo{margin:0;text-shadow:0 2px 18px #000}
-#loading.xsz-still .logo-cn{color:#f0e4cf}
-#loading.xsz-still .loading-inner{position:absolute;bottom:calc(15% + env(safe-area-inset-bottom,0px))}
-#loading.xsz-still #loading-text,#loading.xsz-still .loading-bar{display:none}
-#loading.xsz-still .xsz-intro{position:absolute;left:20px;top:calc(16px + env(safe-area-inset-top,0px));display:flex;align-items:center;color:#f3e9d2;font:400 14px var(--serif);min-height:44px;letter-spacing:.05em;text-decoration:none}
 .cta>p:last-of-type{font-size:18px!important;letter-spacing:1px;line-height:2.2}
 .cta .xsz-invite{max-width:360px;margin:38px auto 0;display:grid;justify-items:center;gap:5px}
 .xsz-invite .xsz-label{display:flex;align-items:center;justify-content:center;gap:15px;width:100%;font:400 14px/1.85 var(--serif);letter-spacing:.1em;color:var(--text-muted,#c4b8aa)}
@@ -86,67 +202,57 @@ const styles=`
 .xsz-invite .xsz-entry:hover span{transform:translateX(5px)}
 @media(prefers-reduced-motion:reduce){.xsz-entry,.xsz-entry svg,.xsz-entry span{transition:none!important}}
 `;
-function link(d,home){
- const a=d.createElement('a');a.className='xsz-entry';a.href=target;a.target='_top';a.referrerPolicy='no-referrer';
- a.innerHTML=home?planet+'进入我的星球':'开始讲述我们的故事<span aria-hidden="true">→</span>';
- a.setAttribute('aria-label',home?'进入我的星球 · 新人问卷':'开始讲述我们的故事 · 新人问卷');
- return a
-}
-let rendered=false;
-const render=async()=>{
- if(rendered)return;
- const d=frame.contentDocument;
- if(!d||d.location.origin!==location.origin||d.location.pathname!==(isHome?'/':'/about/'))return;
- const point=d.querySelector(isHome?'#about-link':'.cta .cs');
- if(!point)return;
- if(!await authorized){message.textContent='暂时没能打开，请确认试览链接是否完整。';clearInterval(poll);return}
- if(rendered||!point.isConnected)return;
- rendered=true;clearInterval(poll);
- const css=d.createElement('style');css.textContent=styles;d.head.appendChild(css);
- if(isHome){
-  point.before(link(d,true));
-  point.href=entryURL('about');point.target='_top';
-  const loading=d.querySelector('#loading');
-  if(loading){
-   loading.appendChild(link(d,true));
-   const still=()=>{
-    if(!loading.isConnected||loading.classList.contains('fade')||loading.classList.contains('xsz-still'))return;
-    loading.classList.add('xsz-still');
-    const about=d.createElement('a');about.className='xsz-intro';about.href=entryURL('about');about.target='_top';about.textContent='认识叙世者 →';
-    loading.appendChild(about);
-   };
-   // 在不支持三维渲染的浏览器使用叙世者自己的银河全景。正常加载完成后保留原有动画。
-   const test=d.createElement('canvas');
-   let ctx=null;
-   try{ctx=test.getContext('webgl2')}catch{}
-   if(!ctx)still();
-   else{
-    ctx.getExtension('WEBGL_lose_context')?.loseContext();
-    setTimeout(still,10000);
-   }
-  }
- }else{
-  const section=d.createElement('div');section.className='xsz-invite';
-  section.innerHTML='<div class="xsz-label">确认合作后 · 新人问卷</div>';
-  section.appendChild(link(d,false));
-  point.parentElement.appendChild(section);
-  const cta=point.closest('.cta');cta.classList.add('v');
-  const place=()=>{if(!interacted)frame.contentWindow.scrollTo({top:d.documentElement.scrollHeight,behavior:'instant'})};
-  let interacted=false;
-  for(const type of ['wheel','keydown','touchstart','pointerdown'])frame.contentWindow.addEventListener(type,()=>interacted=true,{once:true,passive:true});
-  place();d.fonts.ready.then(place);
-  if(d.readyState!=='complete')frame.addEventListener('load',place,{once:true});
+function improve(){
+ if(launched||!root.isConnected)return;
+ if(home){
+  const canvas=document.createElement('canvas');
+  let gl=null;try{gl=canvas.getContext('webgl2')}catch{}
+  if(!gl)return;
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
  }
- document.title=isHome?'进入我的星球 · 叙世者首页试览':'开始讲述我们的故事 · 叙世者介绍页试览';
- frame.className='ready';notice.hidden=true;
-};
-const poll=setInterval(render,120);
-frame.addEventListener('load',render);
-frame.src=isHome?'/':'/about/';
-document.body.appendChild(frame);
-setTimeout(()=>{if(!rendered)message.textContent='页面还在加载，如果一直没有打开，请刷新重试。'},15000);
-window.addEventListener('hashchange',()=>location.reload());
+ const frame=document.createElement('iframe');
+ frame.inert=true;frame.title=home?'叙世者宇宙 · 首页试览':'认识叙世者 · 页尾试览';frame.referrerPolicy='no-referrer';
+ let done=false;
+ const poll=setInterval(()=>{
+  const d=frame.contentDocument;
+  if(done||launched){clearInterval(poll);return}
+  if(!d||d.location.origin!==location.origin)return;
+  const point=d.querySelector(home?'#about-link':'.cta .cs');
+  if(!point||d.readyState==='loading'||(home&&d.getElementById('loading')))return;
+  done=true;clearInterval(poll);
+  const css=d.createElement('style');css.textContent=extraCSS;d.head.appendChild(css);
+  if(home){point.before(invite(d,0));bindIntro(point)}
+  else{
+   const section=d.createElement('div');section.className='xsz-invite';
+   section.innerHTML='<div class="xsz-label">确认合作后 · 新人问卷</div>';
+   section.appendChild(invite(d,1));point.parentElement.appendChild(section);
+   point.closest('.cta').classList.add('v');
+   let used=false;
+   const place=()=>{if(!launched&&frame.isConnected&&!used)frame.contentWindow.scrollTo({top:d.documentElement.scrollHeight,behavior:'instant'})};
+   for(const type of ['wheel','pointerdown','touchstart','keydown'])frame.contentWindow.addEventListener(type,()=>used=true,{passive:true,once:true});
+   place();d.fonts.ready.then(place);
+   if(d.readyState!=='complete')frame.addEventListener('load',place,{once:true});
+  }
+  requestAnimationFrame(()=>{if(launched||display.contains(document.activeElement))return;frame.className='ready';frame.inert=false;display.inert=true;setTimeout(()=>display.hidden=true,550)});
+ },160);
+ setTimeout(()=>{clearInterval(poll);if(!done)frame.remove()},45000);
+ frame.src=home?'/':'/about/';root.appendChild(frame);
+}
+if(home){
+ const art=document.getElementById('art');
+ function loadStill(){
+  if(launched)return;
+  const small=document.getElementById('early');
+  if(small){small.hidden=false;art.prepend(small)}
+  const sharp=new Image();sharp.id='sharp';sharp.alt='';sharp.decoding='async';sharp.fetchPriority='low';
+  sharp.onload=()=>{if(!launched)sharp.style.opacity='1'};
+  sharp.src=innerWidth<=720?'/about/universe-768.webp':'/about/universe-1280.webp';art.appendChild(sharp);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadStill,{once:true});else loadStill();
+}
+setTimeout(improve,home?950:50);
 })();
 </script>
+<img id="early" hidden alt="" src="data:image/jpeg;base64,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">
 </body>
 </html>
