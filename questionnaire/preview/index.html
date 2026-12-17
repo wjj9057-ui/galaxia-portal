@@ -64,6 +64,18 @@ const styles=`
  #hud-top .hud-right{gap:5px}#hud-top .hud-right button{padding:7px}
  #hud-top .xsz-entry{font-size:13px;gap:4px}
 }
+.nl{scrollbar-width:none}
+.nl::-webkit-scrollbar{display:none}
+.cta>p:first-of-type{text-wrap:balance}
+.loading-logo .logo-en{font-size:clamp(16px,5.55vw,26px)}
+.loading-logo .logo-cn{font-size:clamp(11px,3.48vw,16px)}
+#loading.xsz-still{background:#0c0c10;isolation:isolate}
+#loading.xsz-still:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,16,.69),rgba(12,12,16,.13) 45%,rgba(12,12,16,.5) 79%,#0c0c10),url('/about/universe-1920.webp') center center/cover no-repeat;z-index:-1}
+#loading.xsz-still .loading-logo{margin:0;text-shadow:0 2px 18px #000}
+#loading.xsz-still .logo-cn{color:#f0e4cf}
+#loading.xsz-still .loading-inner{position:absolute;bottom:calc(15% + env(safe-area-inset-bottom,0px))}
+#loading.xsz-still #loading-text,#loading.xsz-still .loading-bar{display:none}
+#loading.xsz-still .xsz-intro{position:absolute;left:20px;top:calc(16px + env(safe-area-inset-top,0px));display:flex;align-items:center;color:#f3e9d2;font:400 14px var(--serif);min-height:44px;letter-spacing:.05em;text-decoration:none}
 .cta>p:last-of-type{font-size:18px!important;letter-spacing:1px;line-height:2.2}
 .cta .xsz-invite{max-width:360px;margin:38px auto 0;display:grid;justify-items:center;gap:5px}
 .xsz-invite .xsz-label{display:flex;align-items:center;justify-content:center;gap:15px;width:100%;font:400 14px/1.85 var(--serif);letter-spacing:.1em;color:var(--text-muted,#c4b8aa)}
@@ -95,7 +107,24 @@ const render=async()=>{
   point.before(link(d,true));
   point.href=entryURL('about');point.target='_top';
   const loading=d.querySelector('#loading');
-  if(loading)loading.appendChild(link(d,true));
+  if(loading){
+   loading.appendChild(link(d,true));
+   const still=()=>{
+    if(!loading.isConnected||loading.classList.contains('fade')||loading.classList.contains('xsz-still'))return;
+    loading.classList.add('xsz-still');
+    const about=d.createElement('a');about.className='xsz-intro';about.href=entryURL('about');about.target='_top';about.textContent='认识叙世者 →';
+    loading.appendChild(about);
+   };
+   // 在不支持三维渲染的浏览器使用叙世者自己的银河全景。正常加载完成后保留原有动画。
+   const test=d.createElement('canvas');
+   let ctx=null;
+   try{ctx=test.getContext('webgl2')}catch{}
+   if(!ctx)still();
+   else{
+    ctx.getExtension('WEBGL_lose_context')?.loseContext();
+    setTimeout(still,10000);
+   }
+  }
  }else{
   const section=d.createElement('div');section.className='xsz-invite';
   section.innerHTML='<div class="xsz-label">确认合作后 · 新人问卷</div>';
