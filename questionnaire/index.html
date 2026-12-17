@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-NS6IfLhbH/X5Angg9rrPdbOme8cPB9w1O6fipmsJid4ZIjnLW3p/pvvUXEHrczPu'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://xushizhe-trial.flaredlemur8.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-MkQ5K5sJ52/1pVY+h8EMc/6xpbr683FGF2afGZDySbugdbKXVGm7LyBYl+WoB6nh'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://xushizhe-trial.flaredlemur8.chatgpt.site; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>叙世者 · 新人问卷</title>
 <meta name="description" content="在婚礼以前，先来认识你。同一天相遇的两个人，也许记住了完全不同的事。这一份，想听你讲。">
 <link rel="canonical" href="https://xushizhe.cn/questionnaire/">
@@ -361,10 +361,42 @@ legend{font:600 21px/1.55 var(--serif);padding:0;width:100%;display:block;color:
  #guideStart .startWrap{transform:translateY(calc((1 - var(--start-in,1)) * (100% + 26px)))}
  #guideStart .startWrap:focus-within{transform:none}
 }
+#app.story .full{width:min(49vw,720px);padding-block:120px 74px}
+#app.story .full .copy{margin:20px 0 0;max-width:none;width:100%}
+#app.story .full :is(.actions,.status):empty{display:none}
+.story .kicker{font-size:14px;letter-spacing:.19em}
+.story .sceneTitle{font-size:clamp(27px,3.36vw,52px);line-height:1.56;letter-spacing:.065em}
+.story .copy>p{color:#eee1cf}
+.starNote{margin-top:clamp(36px,7svh,78px);width:fit-content;max-width:100%;line-height:1.55}
+.starNote summary{list-style:none;cursor:pointer;padding:5px 0 10px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;touch-action:manipulation}
+.starNote summary::-webkit-details-marker{display:none}
+.skyLabel{display:flex;align-items:center;gap:9px;color:#c7b295;font:14px/1.7 var(--serif);letter-spacing:.15em}
+.skyLabel svg{opacity:.77}
+.skyAddress{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3em 1.32em;font:clamp(20px,1.85vw,28px)/1.58 Georgia,'Times New Roman',serif;color:#f6ead5;font-variant-numeric:tabular-nums;letter-spacing:.032em}
+.skyAddress span{white-space:nowrap}
+.skyAddress i{color:#d8b47a;padding-right:.1em}
+.starNote .meaning{max-width:27em;font:16px/2 var(--serif);letter-spacing:.04em;text-wrap:pretty;margin:.65em 0 0;color:#d5c9b6}
+@media(max-width:940px){.skyAddress{font-size:20px;gap:.4em .96em}.story .full .copy{font-size:16px}}
+@media(max-width:720px){
+ #app.story .full{padding:clamp(246px,40svh,410px) 0 calc(52px + env(safe-area-inset-bottom));width:86%;margin:auto}
+ .story .sceneTitle{font-size:clamp(24px,6.85vw,33px);letter-spacing:.04em}
+ #app.story .full .copy{margin-top:13px;letter-spacing:.035em}
+ .starNote{margin-top:clamp(27px,5svh,55px)}
+ .skyAddress{font-size:clamp(18px,5.3vw,22px);column-gap:1em;letter-spacing:.022em}
+ .skyAddress span:nth-child(3){flex-basis:100%}
+ .starNote .meaning{padding-bottom:30px}
+ #app.story #sky{position:absolute;inset:0 0 auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes starIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+ .story .sceneTitle{animation:starIn .72s ease-out both}
+ .story .copy>p{animation:starIn .78s .23s ease-out both}
+ .skyLabel,.skyAddress{animation:starIn .86s .54s ease-out both}
+ .skyAddress{animation-delay:.74s}
+}
 
 .approval label.agree+.agree{margin-top:18px}
 .approval button.reset{font-size:14px;text-decoration:underline;text-underline-offset:5px;margin-left:30px}
-.letterNo{font:16px/2 Georgia,serif;letter-spacing:.14em;color:var(--ivory);user-select:all}
 #app.cover .front{animation:none!important}
 </style>
 </head>
@@ -1291,7 +1323,7 @@ function guideBack(issue){
 }
 function consentBlock(){
  return '<div class="block approval" id="approval"><h2>交给叙世者之前</h2>'+
- '<p id="terms">你写下的内容会在本机加密，经云端暂存后转入叙世者的飞书，用于婚礼沟通与策划。同步后，云端会清除答卷密文。想修改或删除答卷，可以凭回执上的来信编号联系我们。</p>'+
+ '<p id="terms">你写下的内容会在本机加密，经云端暂存后转入叙世者的飞书，用于婚礼沟通与策划。同步后，云端会清除答卷密文。想补充、修改或删除答卷，随时可以联系对接的策划。</p>'+
  '<label class="agree"><input type="checkbox" id="consent" aria-describedby="terms"><span>我同意叙世者为婚礼沟通与策划使用这份答卷。</span></label>'+
  (val('faith')?'<label class="agree"><input type="checkbox" id="faithOK"><span>我单独同意叙世者了解我填写的宗教信仰，用于尊重仪式与习俗。此项可删去。</span></label><button type="button" class="reset" data-go="omitFaith">删去信仰信息</button>':'')+
  '<p id="submitNotice" role="status" tabindex="-1" aria-live="polite">'+(uncertain?'上一份答卷尚未确认收到。请保留原内容重试。如果改过内容，请先联系策划核对。':'')+'</p></div>'
@@ -1364,6 +1396,7 @@ async function submit(){
    headers:{'Content-Type':'application/json','Accept':'application/json'},signal:controller.signal
   });
   const result=await response.json();
+  if(result?.ok===true)arrivalTime=result.received;
   complete=(response.status===200||response.status===201)&&result?.ok===true;
   if(!complete){
    const code=result?.ok===false&&typeof result.code==='string'?result.code:'';
@@ -1378,7 +1411,6 @@ async function submit(){
  if(complete){
   sending=false;
   main.removeAttribute('aria-busy');
-  letterNumber=attemptId.slice(0,8).toUpperCase();
   forget();
   show('receipt',true)
  }else{
@@ -1387,11 +1419,53 @@ async function submit(){
   notifySubmit(error,true)
  }
 }
+// A letter has an arrival time. Only a planner-confirmed pair gets a shared address.
+let arrivalTime=null,pairedAddress=null;
+function letterPosition(received){
+ if(!Number.isSafeInteger(received)||received<1577836800000||received>=4102444800000)return null;
+ const t=new Date(received+8*3600000);
+ const y=t.getUTCFullYear(),jan=Date.UTC(y,0,1),next=Date.UTC(y+1,0,1);
+ const alpha=t.getUTCHours()*3600+t.getUTCMinutes()*60+t.getUTCSeconds();
+ const delta=Math.round((t.getTime()-jan)/(next-jan)*10800)-5400;
+ return {alpha,delta}
+}
+function starText({alpha,delta,total}){
+ const a=pad(Math.floor(alpha/3600))+'ʰ '+pad(Math.floor(alpha%3600/60))+'ᵐ '+pad(alpha%60)+'ˢ';
+ const d=(delta<0?'−':'+')+pad(Math.floor(Math.abs(delta)/60))+'° '+pad(Math.abs(delta)%60)+'′';
+ return '<span><i>α</i> '+a+'</span><span><i>δ</i> '+d+'</span>'+
+  (Number.isInteger(total)?'<span><i>D</i> '+total.toLocaleString('en-US')+' ly</span>':'')
+}
+async function readStar(token){
+ const match=/^1\.(\d{1,5})\.(-?\d{1,4})\.(\d{1,6})\.([A-Za-z0-9_-]{86})$/.exec(token);
+ if(!match)return null;
+ const [,a,d,n,sig]=match;
+ if(+a>=86400||Math.abs(+d)>5400)return null;
+ try{
+  const binary=b64=>Uint8Array.from(atob(b64.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
+  const key=await crypto.subtle.importKey('spki',binary('MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEo5MCFhqoyzGQQynvRp823LMEg+lm7JAo3HdMVT7Veq3ehrCIhS1YIfb5y7N7xK83VYOwt60vaim8s/kx4XCsPw=='),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  const valid=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,binary(sig+'=='),new TextEncoder().encode('xsz.star.'+token.slice(0,token.lastIndexOf('.'))));
+  return valid?{alpha:+a,delta:+d,total:+n}:null;
+ }catch{return null}
+}
+function constellation(address,label,meaning){
+ return '<details class="starNote"><summary aria-label="'+label+'，展开坐标的由来"><span class="skyLabel">'+label+
+ '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.7"/><path d="M8 7v5M8 4v1.4"/></svg></span>'+
+ '<span class="skyAddress">'+starText(address)+'</span></summary><p class="meaning">'+meaning+'</p></details>'
+}
 function receipt(){
- return scene('叙世者　·　问卷已收到','你的那束光，到了。','<p>谢谢你把这些小事讲给我们听。</p><p>想再补充些什么，随时可以告诉对接的策划。</p>','','来信编号　<span class="letterNo">'+esc(letterNumber)+'</span>')
+ const title='你的那束光，到了。';
+ const opening='<p>谢谢你把这些小事讲给我们听。</p>';
+ const pos=letterPosition(arrivalTime);
+ const note=pos?constellation(pos,'这封信的落点','在叙世者的星图里，α 记下信抵达时的北京时间。δ 记下这一天在一年里的位置，从年初的南端慢慢走向年末的北端。<br>等两封信都到了，和你们确认过两次相遇的故事，我们就能标出你们共同的星址。'):'';
+ return scene('叙世者　·　问卷已收到',title,opening+note,'','')
+}
+function starPage(){
+ if(!pairedAddress)return scene('叙世者　·　星址','星址还没打开。','<p>请用策划发来的完整链接打开。</p>','','');
+ const note=constellation(pairedAddress,'你们在叙世者宇宙里的坐标','你们初遇的地方，留下了纬度 δ。初遇地的经度，和你们第一次联系叙世者的时刻，一起定下了 α。<br>两次相遇之间，你们走过了 '+pairedAddress.total.toLocaleString('zh-CN')+' 天。一天算一光年，这就是星距 D。');
+ return scene('叙世者　·　两次相遇','一颗星，两种记忆。','<p>你们各自写下的故事，<br>在这里有了同一个坐标。</p>'+note,'','')
 }
 function show(go,ack=false){
- if(sending||(go==='receipt'&&!ack))return;
+ if(sending||((go==='receipt'||go==='star')&&!ack))return;
  cancelTurn();
  if(go==='readGuide'&&screen==='home'){toGuide(true);return}
  const backToGuide=go==='fresh'||(go==='home'&&(/^[0-5]$/.test(screen)||screen==='toc'));
@@ -1429,6 +1503,7 @@ function show(go,ack=false){
  else if(screen==='drafts'){kind='reading';view=draftMenu()}
  else if(screen==='toc'){kind='reading';view=toc();depth=page+1}
  else if(screen==='receipt'){view=receipt()}
+ else if(screen==='star'){view=starPage()}
  else return;
  app.className=kind;
  if(saveProblem&&screen!=='rest'&&kind!=='form')view='<p class="saveIssue" role="status">'+esc(saveProblem)+'</p>'+view;
@@ -1549,7 +1624,6 @@ async function verifyForm(req){
  ensure(!a.low||!a.high||Number(a.low)<=Number(a.high));
 }
 const receiverKey='MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArCOeMcLJFQMZ0wIXxWcTgDxZEFoELkki83PGxbw741x96hfMb29CCINASoyr5xhHFZsIa8R9fugtxgtzQktgnZkGRi1LmRLULBgSQOIe5Wt5wMj3PpuP+ILFIK5KFlJJE55Rjwr+93NCGKLiwr5ZuzvgkYXFFwwAPgbkKu6cW8kXGEAworNwehJRPe3LWErxfq6JfLxI8l+YSaElz+4EvGOH296MCXupguuX/uH3qBoKRrfuovzhVDkOwQK1u8OYk5Q4eNNyCir7yAb/cpHPrxbQeUNYr42qSFtQyHtwB4Pkm6wF8hUJGoa7izXtoGpYgies2n7Ef/r/MiLSI7v8JefUvXIvYdBoBf+m3cjIoVI9MnZrvKXo+RGZ7jnTdMcnLIBNXFQKVb5+LAwIllCgXdkNolkXgOHXPbGYA5M9Y1c2Ym9VpTTz92jWqS4paSaIBVwyRqFVEQ6Pj35o6Z23ZLpHr2xgcJXT5ImaaoF5NYZvFVktozI9BgS23TkFujJbAgMBAAE=';
-let letterNumber='';
 async function sendSealed(payload,options) {
  const outer=JSON.parse(payload);
  const {submissionId,consent,answers:values,allowFaith}=outer;
@@ -1567,7 +1641,11 @@ async function sendSealed(payload,options) {
  return {status:result.status,json:async()=>data.ok===true&&data.id!==submissionId?{ok:false,code:'unavailable'}:data}
 }
 
+if((location.hash||'').startsWith('#star=')){
+ readStar(location.hash.slice(6)).then(v=>{pairedAddress=v;show('star',true)});
+}else{
 show('home');
+}
 
 })();
 </script>
