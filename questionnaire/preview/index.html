@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>叙世者 · 新人入口试览</title>
+<style>
+*{box-sizing:border-box}body{background:#0c0c10;color:#f3e9d2;margin:0;font:16px/2 'Songti SC',STSong,serif}
+#notice{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
+#notice small{font:14px Georgia,serif;letter-spacing:.22em;color:#d4a95a}
+#notice[hidden]{display:none}iframe{position:fixed;inset:0;width:100%;height:100%;margin:auto;border:0;opacity:0;background:#0c0c10;transition:opacity .25s}iframe.ready{opacity:1}
+@media(prefers-reduced-motion:reduce){iframe{transition:none}}
+</style>
+</head>
+<body>
+<div id="notice"><small>NARRATIVE WORLD</small><p id="message">请使用完整的内部试览链接。</p></div>
+<script>
+(async()=>{
+'use strict';
+if(location.origin!=='https://xushizhe.cn'||self!==top)return;
+const invitation=/^#(home|about)-([a-f0-9]{36})$/.exec(location.hash);
+if(!invitation)return;
+const [,page,code]=invitation;
+const isHome=page==='home';
+const target='/questionnaire/#'+code;
+const entryURL=key=>'/questionnaire/preview/#'+key+'-'+code;
+const notice=document.querySelector('#notice'),message=document.querySelector('#message');
+message.textContent=isHome?'正在点亮星系…':'正在翻到介绍页末尾…';
+const trial='https://xushizhe-trial.flaredlemur8.chatgpt.site/t/'+code+'/form.css';
+const authorized=fetch(trial,{method:'HEAD',mode:'cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'}).then(r=>r.ok).catch(()=>false);
+const frame=document.createElement('iframe');
+frame.title=isHome?'叙世者宇宙 · 首页试览':'认识叙世者 · 页尾试览';
+frame.referrerPolicy='no-referrer';
+if(location.search==='?mobile'){
+ frame.style.width='min(390px, 100%)';
+ frame.style.height='min(844px, 100%)';
+}
+const planet='<svg width="25" height="25" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><circle cx="15" cy="15" r="8"/><path d="M7 14C-2 21 1 25 15 19S32 6 22 9"/><path d="m22.5 2 .65 2.35L25.5 5l-2.35.65L22.5 8l-.65-2.35L19.5 5l2.35-.65z" fill="currentColor" stroke="none"/></svg>';
+const styles=`
+.xsz-entry{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;letter-spacing:.055em;text-decoration:none;font:400 14px/1.5 var(--serif);color:#ecd3ad;white-space:nowrap;transition:color .25s}
+.xsz-entry:hover{color:#fff4df}
+.xsz-entry:focus-visible{outline:2px solid #dbb780;outline-offset:4px}
+.xsz-entry svg{flex:none;transition:transform .4s}
+.xsz-entry:hover svg{transform:rotate(-12deg)}
+#hud-top .hud-right {align-items:center}
+#hud-top .hud-center,.search-box{min-width:0}
+#hud-top .xsz-entry{margin-right:12px}
+#hud-top #about-link{margin-right:6px}
+#loading .xsz-entry{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:20px;min-height:44px}
+@media(max-width:1160px) and (min-width:861px){
+ #hud-top{flex-wrap:wrap}
+ #hud-top .hud-center{order:3;flex-basis:100%;margin:0 auto;max-width:none}
+}
+@media(max-width:860px){
+ #hud-top{padding-top:max(10px,env(safe-area-inset-top));row-gap:5px}
+ #hud-top .hud-right{width:100%;gap:8px}
+ #hud-top .xsz-entry{min-height:44px;margin-right:auto;font-size:14px}
+ #hud-top .about-link{top:max(14px,calc(env(safe-area-inset-top) + 4px))}
+ #hud-top .hud-right button{padding:7px 10px}
+}
+@media(max-width:359px){
+ #hud-top .hud-right{gap:5px}#hud-top .hud-right button{padding:7px}
+ #hud-top .xsz-entry{font-size:13px;gap:4px}
+}
+.cta>p:last-of-type{font-size:18px!important;letter-spacing:1px;line-height:2.2}
+.cta .xsz-invite{max-width:360px;margin:38px auto 0;display:grid;justify-items:center;gap:5px}
+.xsz-invite .xsz-label{display:flex;align-items:center;justify-content:center;gap:15px;width:100%;font:400 14px/1.85 var(--serif);letter-spacing:.1em;color:var(--text-muted,#c4b8aa)}
+.xsz-label::before,.xsz-label::after{content:'';width:clamp(20px,8vw,58px);height:1px;background:linear-gradient(90deg,transparent,#9f855e)}
+.xsz-label::after{transform:rotate(180deg)}
+.xsz-invite .xsz-entry{min-height:48px;color:var(--gold-light);font-size:clamp(18px,3vw,22px);letter-spacing:.08em;gap:14px}
+.xsz-invite .xsz-entry span{font:normal 22px Georgia,serif;transition:transform .35s}
+.xsz-invite .xsz-entry:hover span{transform:translateX(5px)}
+@media(prefers-reduced-motion:reduce){.xsz-entry,.xsz-entry svg,.xsz-entry span{transition:none!important}}
+`;
+function link(d,home){
+ const a=d.createElement('a');a.className='xsz-entry';a.href=target;a.target='_top';a.referrerPolicy='no-referrer';
+ a.innerHTML=home?planet+'进入我的星球':'开始讲述我们的故事<span aria-hidden="true">→</span>';
+ a.setAttribute('aria-label',home?'进入我的星球 · 新人问卷':'开始讲述我们的故事 · 新人问卷');
+ return a
+}
+let rendered=false;
+const render=async()=>{
+ if(rendered)return;
+ const d=frame.contentDocument;
+ if(!d||d.location.origin!==location.origin||d.location.pathname!==(isHome?'/':'/about/'))return;
+ const point=d.querySelector(isHome?'#about-link':'.cta .cs');
+ if(!point)return;
+ if(!await authorized){message.textContent='暂时没能打开，请确认试览链接是否完整。';clearInterval(poll);return}
+ if(rendered||!point.isConnected)return;
+ rendered=true;clearInterval(poll);
+ const css=d.createElement('style');css.textContent=styles;d.head.appendChild(css);
+ if(isHome){
+  point.before(link(d,true));
+  point.href=entryURL('about');point.target='_top';
+  const loading=d.querySelector('#loading');
+  if(loading)loading.appendChild(link(d,true));
+ }else{
+  const section=d.createElement('div');section.className='xsz-invite';
+  section.innerHTML='<div class="xsz-label">确认合作后 · 新人问卷</div>';
+  section.appendChild(link(d,false));
+  point.parentElement.appendChild(section);
+  const cta=point.closest('.cta');cta.classList.add('v');
+  const place=()=>{if(!interacted)frame.contentWindow.scrollTo({top:d.documentElement.scrollHeight,behavior:'instant'})};
+  let interacted=false;
+  for(const type of ['wheel','keydown','touchstart','pointerdown'])frame.contentWindow.addEventListener(type,()=>interacted=true,{once:true,passive:true});
+  place();d.fonts.ready.then(place);
+  if(d.readyState!=='complete')frame.addEventListener('load',place,{once:true});
+ }
+ document.title=isHome?'进入我的星球 · 叙世者首页试览':'开始讲述我们的故事 · 叙世者介绍页试览';
+ frame.className='ready';notice.hidden=true;
+};
+const poll=setInterval(render,120);
+frame.addEventListener('load',render);
+frame.src=isHome?'/':'/about/';
+document.body.appendChild(frame);
+setTimeout(()=>{if(!rendered)message.textContent='页面还在加载，如果一直没有打开，请刷新重试。'},15000);
+window.addEventListener('hashchange',()=>location.reload());
+})();
+</script>
+</body>
+</html>
