@@ -403,9 +403,23 @@ legend{font:600 21px/1.55 var(--serif);padding:0;width:100%;display:block;color:
 .approval label.agree+.agree{margin-top:18px}
 .approval button.reset{font-size:14px;text-decoration:underline;text-underline-offset:5px;margin-left:30px}
 #app.cover .front{animation:none!important}
+.aboutLink{display:none;position:absolute;z-index:4;right:max(4.8vw,env(safe-area-inset-right));top:calc(max(31px,env(safe-area-inset-top)) - 12px);min-height:44px;align-items:center;gap:.65em;color:#efdfbf;text-decoration:none;white-space:nowrap;font:15px/1.5 var(--serif);letter-spacing:.09em}
+.aboutLink{text-shadow:0 0 4px #0c0c10,0 1px 8px #0c0c10}
+.aboutLink span{font:18px/1 var(--latin);transition:transform .2s}
+.aboutLink:hover,.aboutLink:focus-visible{color:#fff5dc}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.aboutLink:hover span{transform:translateX(3px)}}
+#app.cover>.aboutLink{display:inline-flex}
+#app.story:has(.starNote)>.aboutLink{display:inline-flex;top:max(24px,env(safe-area-inset-top))}
+@media(max-width:720px){
+ .aboutLink{font-size:14px;letter-spacing:.04em;right:max(6.6vw,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 6px);gap:.45em}
+ #app.story:has(.starNote)>.aboutLink{top:calc(17px + env(safe-area-inset-top))}
+}
+@media(max-width:360px){.aboutLink{font-size:13px;right:5.5vw}}
+@media(orientation:landscape) and (max-height:510px) and (min-width:721px){.aboutLink{top:3px}}
 </style>
 </head>
 <body><div id="app" class="cover"><div id="sky" aria-hidden="true"><canvas></canvas></div>
+<a class="aboutLink" href="/about/" rel="noreferrer">认识叙世者<span aria-hidden="true">→</span></a>
 <header hidden><button id="logo" data-go="home" aria-label="叙世者，回到封面"><b>NARRATIVE WORLD</b><span>叙世者 · 从一次对话，到一个世界</span></button></header>
 <main id="main"></main></div><noscript>请用支持脚本的浏览器打开这份问卷。</noscript>
 <script>(function(){
