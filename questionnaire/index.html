@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-qDpdNwGQVgfZFT3srPhTVTOaS1lmBF5/8HmSwQUioovYzARx0fQDj7Ctsx3E2fvm'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://xushizhe-letterbox.pages.dev https://letters.xushizhe.cn; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-ivU7xHNXsngmlQpiDyhVP4XC9j47R7DTUacQaDKgfTAkKeKWehzS9KQLkWWYCLZj'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://xushizhe-letterbox.pages.dev https://letters.xushizhe.cn; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>叙世者 · 新人问卷</title>
 <meta name="description" content="在婚礼以前，先来认识你。同一天相遇的两个人，也许记住了完全不同的事。这一份，想听你讲。">
 <link rel="canonical" href="https://xushizhe.cn/questionnaire/">
@@ -756,9 +756,22 @@ function makeCloud({ D, main, patches, ringed, coreType, seed, k = 1, maxN = 200
 const sky=document.querySelector('#sky canvas'),skyctx=sky.getContext('2d'),motion=matchMedia('(prefers-reduced-motion:reduce)');
 let skyFrame,cloudCache,skyTick=0;
 function buildStar(){if(!cloudCache)cloudCache=makeCloud({D:2048/1.65,main:[211,144,68],patches:[[186,111,77]],coreType:'none',seed:1761,maxN:20000}).canvas;return cloudCache}
+// 让标题和按钮先显示，再画星空。
+let skyPaint=0,skyKey='';
 function drawSky(kind,depth){
- cancelAnimationFrame(skyFrame);
- const w=sky.clientWidth,h=sky.clientHeight;if(!w||!h)return;
+ if(!skyctx||!window.requestAnimationFrame)return;
+ cancelAnimationFrame(skyPaint);
+ skyPaint=requestAnimationFrame(()=>{skyPaint=requestAnimationFrame(()=>{
+  const w=sky.clientWidth,h=sky.clientHeight;
+  const key=[kind,depth,w,h,innerWidth,devicePixelRatio,motion.matches].join('/');
+  if(key===skyKey)return;
+  cancelAnimationFrame(skyFrame);
+  skyKey='';
+  if(!w||!h)return;
+  try{renderSky(kind,depth,w,h);skyKey=key}catch{sky.width=0}
+ })})
+}
+function renderSky(kind,depth,w,h){
  const m=innerWidth<=720,f=kind==='form',front=kind==='cover',read=kind==='reading';
  const scale=Math.min(devicePixelRatio||1,2,3100/Math.max(w,h));
  sky.width=Math.floor(w*scale);sky.height=Math.floor(h*scale);
@@ -1029,7 +1042,7 @@ function guide(){
  (available.length&&!pauseData?'<div class="foundDraft">'+(available.length===1?'上次写到了第 '+(+available[0].screen+1)+' 章，草稿还在。':'这里有 '+available.length+' 份未写完的草稿。')+'<small>草稿保存在这个浏览器里，另写一份不会覆盖。</small></div>':'')+
  '<h2>写在开始前</h2>'+rows+
  '<div class="privacy">你们可以各自打开这份问卷，写下各自记得的故事。<br>草稿只保存在当前浏览器，共用设备请关闭自动保存。</div></article>'+
- '<div class="startWrap"><div class="start">'+startArea()+'</div></div></div>'
+ '<div class="startWrap"><div class="draftWarning" role="status" id="guideLine"></div><div class="start">'+startArea()+'</div></div></div>'
 }
 function chapter(n){
  page=n;
@@ -1040,7 +1053,7 @@ function chapter(n){
  const rail='<aside class="rail"><div class="wordmark">NARRATIVE WORLD</div><div class="book"><div class="overline">叙世者　·　婚礼问卷</div><h2>'+title+'</h2><div class="progressSky" aria-hidden="true">'+chapters.map((_,i)=>'<i class="'+(n===i?'here':n>i?'before':'')+'"></i>').join('')+'</div></aside>';
  const list=c.qs.map((q,i)=>buildQ(q,i)).join('');
  const foot='<div class="bottom">'+button(n?n-1:'home',n?'上一章':'回到导读','previous')+act(n<5?n+1:'submit',n<5?'下一章':uncertain?'重新提交':'提交问卷')+'</div>';
- return rail+'<div class="sheet"><div class="navBox">'+nav+'<div class="draftWarning" id="draftWarning" role="alert"></div></div><div class="column">'+(n===0?identityNote():'')+list+(n===5?consentBlock():'')+foot+'</div></div>'
+ return rail+'<div class="sheet"><div class="navBox">'+nav+'<div class="draftWarning" id="draftWarning" role="alert"></div></div><div class="column">'+(n===0?'<div class="draftWarning" role="status" id="firstLine"></div>'+identityNote():'')+list+(n===5?consentBlock():'')+foot+'</div></div>'
 }
 function matrixHTML(f){
  const flow=f.id==='flow';
@@ -1367,9 +1380,10 @@ const failures={
  unavailable:'暂时无法确认是否收到。请保留原内容，稍后重试。',
  conflict:'服务端已有同一编号的答卷。请联系对接策划核对，暂时不要重复提交。'
 };
-async function submit(){
- if(sending||screen!=='5')return;
- clearCopy();
+async function submit(auto=false){
+ if(sending||screen!=='5'||(auto&&!canResume()))return;
+ const packet=auto?sealedCopy:null;
+ if(!auto){resetReconnect();clearCopy()}
  try{if(keepHere&&!current()){notifySubmit(otherWindow,true);return}}catch{saveProblem=noStorage;status()}
  const missing=identify();
  if(missing){guideBack(missing);return}
@@ -1411,10 +1425,11 @@ async function submit(){
  try{
   const controller=new AbortController();
   timer=setTimeout(()=>controller.abort(),30000);
-  const response=await sendSealed(body,{
+  const options={
    method:'POST',mode:portal?'cors':'same-origin',redirect:'error',credentials:portal?'omit':'same-origin',cache:'no-store',
    headers:{'Content-Type':'application/json','Accept':'application/json'},signal:controller.signal
-  });
+  };
+  const response=packet?await sendPacket(packet.id,packet.body,options):await sendSealed(body,options);
   const result=await response.json();
   if(result?.ok===true)arrivalTime=result.received;
   complete=(response.status===200||response.status===201)&&result?.ok===true;
@@ -1425,7 +1440,7 @@ async function submit(){
   }
  }catch(e){
   error=e?.name==='AbortError'?'等待确认超时，请保留原内容。':sealedCopy?'暂时没收到回执，请保留原内容。':'本机未能完成安全提交。请保留本页，联系对接策划。'
-  if(sealedCopy)error+='请保留本页，断网恢复后会自动重试。也可以点「重新提交」。'
+  if(sealedCopy)error=auto?'还没有收到回执。请保留本页，换个网络点「重新提交」，无需重填。':'还没有收到回执。请保留本页，网络恢复后会自动重试一次。也可以换个网络点「重新提交」。'
  }finally{
   clearTimeout(timer)
  }
@@ -1438,7 +1453,8 @@ async function submit(){
   lock(false);
   if(keepHere)saveDraft();
   const save=$('#saveLetter');if(save)save.hidden=!sealedCopy;
-  notifySubmit(error,true)
+  notifySubmit(error,true);
+  if(reconnectPending)queueReconnect()
  }
 }
 // A letter has an arrival time. Only a planner-confirmed pair gets a shared address.
@@ -1493,7 +1509,7 @@ function show(go,ack=false){
  if(go==='deliverSaved'&&screen==='redeliver'){void deliverSaved();return}
  if(go==='saveEnvelope'&&screen==='5'){saveEnvelope();return}
  if(sealedCopy)clearCopy();
- if(go==='readGuide'&&screen==='home'){toGuide(true);return}
+ if(go==='readGuide'&&screen==='home'){toGuide(true);void checkBeforeWriting();return}
  const backToGuide=go==='fresh'||(go==='home'&&(/^[0-5]$/.test(screen)||screen==='toc'));
  if(go==='omitFaith'&&screen==='5'){
   delete answers.faith;
@@ -1543,6 +1559,7 @@ function show(go,ack=false){
   reflow();inspectNums()
  }
  main.tabIndex=-1;main.style.outline='none';main.focus({preventScroll:true});window.scrollTo(0,0);
+ if(screen==='0'&&window.fetch)void checkBeforeWriting();
  if(kind==='form'){if(keepHere&&!restoring){remember();saveDraft()}status()}
  $('header').hidden=kind!=='story';
  if(kind==='cover'){coverProgress=0;paintOpening()}
@@ -1578,7 +1595,7 @@ window.addEventListener('pagehide',persistPosition);
 window.addEventListener('pagehide',cancelTurn);
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)persistPosition();
- else verifyOtherPage()
+ else{verifyOtherPage();networkBack()}
 });
 function verifyOtherPage(){
  if(draftKey&&!stale){
@@ -1678,13 +1695,32 @@ async function reachable(url){
   return r.status===200&&(await r.json())?.mailbox==='xsz-letter-v1'
  }catch{return false}finally{clearTimeout(timer)}
 }
+// 连接检查不附带答案或身份信息，也不阻止提交。
+let routeHint=null,checkingLine=false;
+async function checkBeforeWriting(){
+ const update=text=>{const el=$('#guideLine')||$('#firstLine');if(el)el.textContent=text};
+ if(!window.crypto?.subtle||typeof AbortController!=='function'){
+  update('当前浏览器不支持答卷加密。请先用手机自带浏览器打开链接，再开始填写。');return
+ }
+ if(checkingLine)return;
+ if(!routeHint||Date.now()-routeHint.at>60000){
+  checkingLine=true;
+  try{
+   const [main,backup]=await Promise.all([reachable(submitURL),reachable(alternateURL)]);
+   routeHint={at:Date.now(),main,backup}
+  }catch{routeHint=null}finally{checkingLine=false}
+ }
+ update(routeHint&&!routeHint.main&&!routeHint.backup?'暂时没连上收件服务，建议先切换网络。已经写下的内容请保留在这个页面。':'')
+}
 async function sendPacket(submissionId,body,options){
  // Send the same sealed bytes on both attempts. No custom headers or cookies.
  // The two official hostnames write to one durable inbox. A diagnostic
  // request can never pre-empt either actual submission.
+ const preferBackup=routeHint&&Date.now()-routeHint.at<15*60*1000&&!routeHint.main&&routeHint.backup;
+ const hosts=preferBackup?[alternateURL,submitURL]:[submitURL,alternateURL];
  for(let n=0;n<2;n++){
   if(options.signal.aborted)throw new DOMException('Timed out','AbortError');
-  const target=n?alternateURL:submitURL;
+  const target=hosts[n];
   const ctl=new AbortController(),stop=()=>ctl.abort();
   if(options.signal.aborted){stop()}else options.signal.addEventListener('abort',stop);
   const timeout=setTimeout(stop,n?14800:8200);
@@ -1790,10 +1826,32 @@ function canResume(){
   !stale&&previousText===JSON.stringify(collect())&&$('#consent')?.checked&&
   (!val('faith')||$('#faithOK')?.checked)
 }
-function networkBack(){
- if(canResume())void submit()
+// 回到前台或恢复网络的通知可能早于请求失败的通知。
+// 每次主动提交最多自动重试一轮，复用原加密答卷。
+let reconnectPending=false,replayed=false,resumeTimer;
+function resetReconnect(){
+ clearTimeout(resumeTimer);resumeTimer=undefined;reconnectPending=false;replayed=false
 }
-window.addEventListener('online',networkBack);
+function queueReconnect(){
+ if(replayed||resumeTimer!==undefined||!canResume()||document.hidden)return;
+ const copy=sealedCopy;
+ resumeTimer=setTimeout(()=>{
+  resumeTimer=undefined;
+  if(copy!==sealedCopy||replayed||document.hidden||!canResume())return;
+  replayed=true;reconnectPending=false;void submit(true)
+ },150)
+}
+function networkBack(){
+ if(screen!=='5'||replayed)return;
+ if(sending&&uncertain){reconnectPending=true;return}
+ queueReconnect()
+}
+window.addEventListener('online',()=>{
+ routeHint=null;
+ if((screen==='home'&&$('#guideLine')?.textContent)||screen==='0')void checkBeforeWriting();
+ networkBack()
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)networkBack()});
 
 if((location.hash||'').startsWith('#star=')){
  readStar(location.hash.slice(6)).then(v=>{pairedAddress=v;show('star',true)});
